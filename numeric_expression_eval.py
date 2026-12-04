@@ -599,6 +599,12 @@ _SKIP_LINEAR_EQ_RE = re.compile(
     r"do not solve",
     re.I,
 )
+_SKIP_CLASSIFY_EQ_RE = re.compile(
+    r"fill the blank|___|which equation|matches the scale|do not solve",
+    re.I,
+)
+_CLASSIFY_INTENT_RE = re.compile(r"how many solutions|\bclassify\b", re.I)
+_CLASSIFY_KIND_RE = re.compile(r"infinite|no solution|one solution", re.I)
 _SOLVE_INTENT_RE = re.compile(
     r"\b(solve|what is x|value of x|each bag|how many cubes)\b",
     re.I,
@@ -643,17 +649,12 @@ def _eval_linear_side(expr: str, x_val: float) -> float | None:
     return evaluate_numeric(injected)
 
 
-def compute_linear_equation(question: str) -> float | None:
-    """Solve ax + b = cx + d from a 'Solve.' stem. None when not unique or not linear."""
+def _linear_eq_sides(question: str) -> tuple[str, str] | None:
     text = str(question)
-    if _SKIP_LINEAR_EQ_RE.search(text):
-        return None
     if not re.search(r"(?<![a-zA-Z])x(?![a-zA-Z])", text, re.I):
         return None
-    if not _SOLVE_INTENT_RE.search(text):
-        return None
     cleaned = re.sub(
-        r"^\s*solve(?:\s+for\s+x)?\s*[.:]?\s*",
+        r"^\s*(?:solve(?:\s+for\s+x)?|how many solutions|classify)\s*[.:?]?\s*",
         "",
         _sanitize_math_text(text),
         flags=re.I,
@@ -665,18 +666,113 @@ def compute_linear_equation(question: str) -> float | None:
     right = found[-1].group(2).strip().rstrip("?.!")
     if not left or not right:
         return None
+    return left, right
+
+
+def _linear_residuals(question: str) -> tuple[float, float] | None:
+    sides = _linear_eq_sides(question)
+    if not sides:
+        return None
+    left, right = sides
     left0 = _eval_linear_side(left, 0.0)
     right0 = _eval_linear_side(right, 0.0)
     left1 = _eval_linear_side(left, 1.0)
     right1 = _eval_linear_side(right, 1.0)
     if None in (left0, right0, left1, right1):
         return None
-    f0 = left0 - right0
-    f1 = left1 - right1
+    return left0 - right0, left1 - right1
+
+
+def compute_linear_equation(question: str) -> float | None:
+    """Solve ax + b = cx + d from a 'Solve.' stem. None when not unique or not linear."""
+    text = str(question)
+    if _SKIP_LINEAR_EQ_RE.search(text):
+        return None
+    if not _SOLVE_INTENT_RE.search(text):
+        return None
+    residuals = _linear_residuals(text)
+    if residuals is None:
+        return None
+    f0, f1 = residuals
     coeff = f1 - f0
     if abs(coeff) < 1e-12:
         return None
     return -f0 / coeff
+
+
+def classify_linear_equation(
+    question: str, options: list[str] | None = None
+) -> tuple[str, float | None] | None:
+    """Return ('infinite', None), ('none', None), or ('one', x) for VII-2 classify stems."""
+    text = str(question)
+    if _SKIP_CLASSIFY_EQ_RE.search(text):
+        return None
+    looks_classify = bool(_CLASSIFY_INTENT_RE.search(text))
+    if not looks_classify and options:
+        blob = " ".join(str(o).lower() for o in options)
+        looks_classify = "infinite" in blob and (
+            "no solution" in blob or re.search(r"\bnone\b", blob)
+        )
+    if not looks_classify:
+        return None
+    residuals = _linear_residuals(text)
+    if residuals is None:
+        return None
+    f0, f1 = residuals
+    coeff = f1 - f0
+    if abs(coeff) < 1e-12:
+        if abs(f0) < 1e-9:
+            return ("infinite", None)
+        return ("none", None)
+    return ("one", -f0 / coeff)
+
+
+def _last_classify_kind(text: str) -> str | None:
+    matches = list(_CLASSIFY_KIND_RE.finditer(str(text)))
+    if not matches:
+        return None
+    last = matches[-1].group(0).lower()
+    if last.startswith("infinite"):
+        return "infinite"
+    if last.startswith("no"):
+        return "none"
+    return "one"
+
+
+def find_classify_option_index(
+    kind: str, options: list[str], x_val: float | None
+) -> int | None:
+    texts = [str(o) for o in options]
+    lowered = [t.lower() for t in texts]
+    if kind == "infinite":
+        hits = [i for i, t in enumerate(lowered) if "infinite" in t]
+        return hits[0] if hits else None
+    if kind == "none":
+        hits = [
+            i
+            for i, t in enumerate(lowered)
+            if "no solution" in t or re.search(r"\bnone\b", t)
+        ]
+        return hits[0] if hits else None
+    one_hits = [
+        i
+        for i, t in enumerate(lowered)
+        if "one solution" in t or re.match(r"^\s*x\s*=", t)
+    ]
+    if x_val is not None:
+        for i in one_hits:
+            ov = option_numeric_value(texts[i])
+            if ov is not None and abs(ov - x_val) <= 1e-6 * max(1.0, abs(x_val)):
+                return i
+        idx = find_matching_option_index(x_val, texts)
+        if idx is not None:
+            return idx
+        generic = [i for i in one_hits if option_numeric_value(texts[i]) is None]
+        if len(generic) == 1:
+            return generic[0]
+    if len(one_hits) == 1:
+        return one_hits[0]
+    return None
 
 
 def compute_fraction_of_remainder(question: str) -> float | None:
@@ -912,9 +1008,21 @@ def validate_explanation_quality(explanation: str) -> None:
         raise ValueError("Explanation contains self-correction or contradictory text")
 
 
-def validate_explanation_matches_key(explanation: str, options: list[str], answer: int) -> None:
+def validate_explanation_matches_key(
+    explanation: str,
+    options: list[str],
+    answer: int,
+    question: str | None = None,
+) -> None:
     """Reject when the explanation's final numeric result disagrees with the marked option."""
     validate_explanation_quality(explanation)
+    if question:
+        classified = classify_linear_equation(question, options)
+        expl_kind = _last_classify_kind(explanation)
+        if classified is not None and expl_kind is not None and expl_kind != classified[0]:
+            raise ValueError(
+                f"Explanation concludes {expl_kind} but the equation is {classified[0]}"
+            )
     matches = _EXPL_RESULT_RE.findall(str(explanation))
     if not matches:
         return
@@ -943,6 +1051,15 @@ def ensure_numeric_answer_key(question: str, options: list[str], answer: int) ->
     ordering_idx = find_ordering_option_index(question, options)
     if ordering_idx is not None:
         return ordering_idx
+    classified = classify_linear_equation(question, options)
+    if classified is not None:
+        kind, x_val = classified
+        idx = find_classify_option_index(kind, options, x_val)
+        if idx is None:
+            raise ValueError(
+                f"Computed {kind} solution is not among options for question: {question[:100]}"
+            )
+        return idx
     expected = compute_expected(question)
     if expected is None:
         return answer

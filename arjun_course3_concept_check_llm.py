@@ -131,7 +131,7 @@ def _normalize_item(q: dict, unit_id: int, category: str, fallback_level: str, c
     explanation = str(q.get("explanation", "")).strip()
     ans = ensure_numeric_answer_key(question, options_raw, ans)
     ans = ensure_simplest_form_answer(question, options_raw, ans)
-    validate_explanation_matches_key(explanation, options_raw, ans)
+    validate_explanation_matches_key(explanation, options_raw, ans, question=question)
     correct = options_raw[ans]
     indices = list(range(4))
     random.shuffle(indices)

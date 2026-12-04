@@ -97,7 +97,7 @@ RULES:
 - For Solving Equations with Models (VI-3): a bag is x cubes, a cube is 1, a balanced scale is an equation. Ask for the equation, cubes per bag, or the inverse-operation steps. Describe pans in words (do not ask the student to draw).
 - Every Unit 6 set MUST include at least one VI-1 table/expression-in-n stem, one VI-2 special-pattern or joined-polygon stem, and one VI-3 bags-and-cubes stem.
 - For Multi-Step Equations (VII-1): variables on both sides. Steps: simplify/distribute, move variables, move constants, solve. Include a bags-and-cubes stem and a “too many bags → combine like terms” stem. Wrong options = dropped a distribute sign, combined unlike terms, or divided before moving the other variable. Do not ask the student to draw.
-- For No / Infinite Solutions (VII-2): after simplify, if variables cancel: true statement → infinite, false → none, otherwise one solution x=#. Same bags and same cubes → infinite; same bags different cubes → none. Fill-in: match the x coefficient (and the constant for infinite). kx = 0 means x = 0 (one solution), not “no solution”.
+- For No / Infinite Solutions (VII-2): after simplify, if variables cancel: true statement → infinite, false → none, otherwise one solution x=#. Same bags and same cubes → infinite; same bags different cubes → none. Fill-in: match the x coefficient (and the constant for infinite). kx = 0 means x = 0 (one solution), not “no solution”. Combine like terms on EACH side after distributing. Matching leftover constants is infinite ONLY if the x coefficients also match. Example trap: 7 + 4(x − 3) = 4x − 5 + 3x → 4x − 5 = 7x − 5 → x = 0 (one solution), not infinite.
 - For Word Problems (VII-4): verbal model → equation → solve. Types: start + rate·n = goal; two expressions for the SAME length (set equal); two scores that ADD to total T; P = R − C. Do not ask the student to draw.
 - For Clear Decimals/Fractions (VII-3): multiply both sides by 10, 100, or the LCD, then solve. Wrong options = multiplying only one side or treating a true leftover as no solution.
 - For Solve for y (VII-5): rearrange to y = mx + b. Watch the sign when dividing by a negative y-coefficient.
@@ -137,7 +137,7 @@ def _normalize(q: dict, section_id: str, allowed_stems: set[str]) -> dict:
     explanation = str(q.get("explanation", "")).strip()
     ans = ensure_numeric_answer_key(question, options_raw, ans)
     ans = ensure_simplest_form_answer(question, options_raw, ans)
-    validate_explanation_matches_key(explanation, options_raw, ans)
+    validate_explanation_matches_key(explanation, options_raw, ans, question=question)
     correct = options_raw[ans]
     indices = list(range(4))
     random.shuffle(indices)

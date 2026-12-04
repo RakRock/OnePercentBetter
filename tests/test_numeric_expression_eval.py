@@ -5,6 +5,7 @@ from __future__ import annotations
 import unittest
 
 from numeric_expression_eval import (
+    classify_linear_equation,
     compute_expected,
     compute_fraction_of_remainder,
     compute_linear_expression,
@@ -16,6 +17,7 @@ from numeric_expression_eval import (
     options_equivalent,
     parse_scientific_notation_value,
     system_options_equivalent,
+    validate_explanation_matches_key,
 )
 
 
@@ -203,7 +205,7 @@ class TestNumericExpressionEval(unittest.TestCase):
         options = ["x = −2", "x = 2", "x = −10/13", "x = 10"]
         self.assertEqual(ensure_numeric_answer_key(question, options, 1), 0)
 
-    def test_skips_infinite_solution_classify(self) -> None:
+    def test_keeps_true_infinite_classify(self) -> None:
         question = "How many solutions? 8 + 5(x − 2) = 2x − 2 + 3x"
         options = [
             "Infinite solutions (−2 = −2)",
@@ -211,8 +213,30 @@ class TestNumericExpressionEval(unittest.TestCase):
             "One solution: x = 2",
             "One solution: x = 0",
         ]
+        self.assertEqual(classify_linear_equation(question, options), ("infinite", None))
         self.assertIsNone(compute_expected(question))
         self.assertEqual(ensure_numeric_answer_key(question, options, 0), 0)
+
+    def test_fixes_false_infinite_when_x_coefficients_differ(self) -> None:
+        question = "How many solutions? 7 + 4(x - 3) = 4x - 5 + 3x"
+        options = [
+            "One solution",
+            "Infinite solutions",
+            "No solution",
+            "One solution: x = 5",
+        ]
+        kind, x_val = classify_linear_equation(question, options)
+        self.assertEqual(kind, "one")
+        self.assertAlmostEqual(x_val, 0.0)
+        self.assertEqual(ensure_numeric_answer_key(question, options, 1), 0)
+        with self.assertRaises(ValueError):
+            validate_explanation_matches_key(
+                "Step 1: Distribute and simplify to 4x - 5 = 4x - 5. "
+                "Step 2: The true leftover -5 = -5 means infinite solutions, which is option 2.",
+                options,
+                0,
+                question=question,
+            )
 
     def test_parentheses_and_caret_exponents(self) -> None:
         self.assertAlmostEqual(evaluate_numeric("(5-2)^2*3^0"), 9.0)

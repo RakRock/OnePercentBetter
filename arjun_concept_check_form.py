@@ -1494,6 +1494,20 @@ FORM_SEED_QUESTIONS: list[dict] = [
         "Right side is 10 + 8x. 6x + 10 = 8x + 10 → −2x = 0 → x = 0.",
     ),
     _q(
+        "cc_vii2_x0_trap", "VII", "VII-2",
+        "classify_one",
+        "How many solutions? 7 + 4(x − 3) = 4x − 5 + 3x",
+        [
+            "One solution: x = 0",
+            "Infinite solutions (−5 = −5)",
+            "No solution",
+            "One solution: x = 5",
+        ],
+        0,
+        "Left: 7 + 4x − 12 = 4x − 5. Right: 7x − 5. Then 4x − 5 = 7x − 5 → 0 = 3x → x = 0. "
+        "Matching leftovers are not infinite unless the x coefficients also match.",
+    ),
+    _q(
         "cc_vii2_yt1", "VII", "VII-2",
         "classify_no_solution",
         "How many solutions? 3(5x + 2) = 15x",

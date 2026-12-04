@@ -153,6 +153,7 @@ class TestArjunConceptCheckForm(unittest.TestCase):
             "cc_vii2_n1": "Infinite solutions (−2 = −2)",
             "cc_vii2_n2": "No solution (−4 = −3)",
             "cc_vii2_n4": "One solution: x = 0",
+            "cc_vii2_x0_trap": "One solution: x = 0",
             "cc_vii2_yt1": "No solution (6 = 0)",
             "cc_vii2_yt2": "Infinite solutions (−2 = −2)",
             "cc_vii2_yt5": "x = −1/2",

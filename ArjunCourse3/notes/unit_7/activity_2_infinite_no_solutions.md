@@ -91,7 +91,7 @@ Right: `10 + 8x`. Subtract `8x` and 10: `−2x = 0` → **`x = 0`** (one solutio
 ---
 
 ## Common slips
-- Calling `5(x + 7) = 12x + 35` infinite because both sides have +35 — the `x` terms still differ, so `x = 0`.
+- Calling `5(x + 7) = 12x + 35` infinite because both sides have +35 — the `x` terms still differ, so `x = 0`. Same trap: `7 + 4(x − 3) = 4x − 5 + 3x` → `4x − 5 = 7x − 5` → **`x = 0`**, not infinite. Combine the `+3x` on the right before comparing coefficients.
 - Stopping at “variables canceled” without checking true vs false.
 - Fill-in for **no** solution: matching the constant instead of the `x` coefficient.
 - Fill-in for **infinite**: matching only part of `−3(2 − 4x)` and writing 4 instead of 12.
