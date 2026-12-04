@@ -262,6 +262,25 @@ class TestArjunConceptCheckForm(unittest.TestCase):
             "cc_viii2p_oct": "6n + 2; 302",
             "cc_viii2p_belda": "120",
             "cc_viii2p_nfc": "T = 45; 49ers 37, Packers 8",
+            "cc_viii4p_mb1": "m = 2, b = 1",
+            "cc_viii4p_mb3": "m = −2/3, b = 1",
+            "cc_viii4p_steep": "y = −(5/2)x − 1",
+            "cc_viii4p_rearr": "m = −2, b = 3.5",
+            "cc_viii4p_std": "m = 3/8, b = −7",
+            "cc_viii4p_rent": "Slope: $9000 rent per month. Y-intercept: $10,000 initial deposit",
+            "cc_viii4p_k": "20",
+            "cc_viii4p_t11": "−4/7",
+            "cc_viii4p_direct": "a = 40, b = 20",
+            "cc_viii4p_burrito": "Yes — it is y = mx. Rate: $8 per burrito",
+            "cc_viii5_int1": "x-int 14, y-int 12",
+            "cc_viii5_int2": "x-int 8, y-int −30",
+            "cc_viii5_int3": "x-int 5/2, y-int −5",
+            "cc_viii5_int4": "−32",
+            "cc_viii5_g5": "(6, 0) and (0, 9)",
+            "cc_viii5_board": "y = (2/3)x − 2",
+            "cc_viii5_apples": "x-int 4: 4 lb apples and 0 bananas. y-int 10: 10 lb bananas and 0 apples",
+            "cc_viii5_scuba": "x-int 4: boat 4 days, gear 0. y-int 20: gear 20 days, boat 0",
+            "cc_viii5_vet": "No — a vet cannot visit for negative hours",
         }
         for qid, expected in keyed.items():
             q = by_id[qid]
@@ -370,6 +389,8 @@ class TestArjunConceptCheckForm(unittest.TestCase):
         self.assertEqual(ccform.get_section("VIII-1")["id"], "VIII")
         self.assertEqual(ccform.get_section("VIII-2")["id"], "VIII")
         self.assertEqual(ccform.get_section("VIII-2P")["id"], "VIII")
+        self.assertEqual(ccform.get_section("VIII-4P")["id"], "VIII")
+        self.assertEqual(ccform.get_section("VIII-5")["id"], "VIII")
         notes = ccform_llm._notes_for_section("VIII")
         self.assertIn("linear equation", notes.lower())
         self.assertIn("y = x + 1", notes)
@@ -388,9 +409,15 @@ class TestArjunConceptCheckForm(unittest.TestCase):
         self.assertIn("302", notes)
         self.assertIn("120", notes)
         self.assertIn("T = 45", notes)
+        self.assertIn("y = mx + b", notes)
+        self.assertIn("3.5", notes)
+        self.assertIn("9000", notes)
+        self.assertIn("ax + by = c", notes)
+        self.assertIn("6x + 7y = 84", notes)
+        self.assertIn("1.5x + 0.6y = 6", notes)
         seeds = ccform.seeds_for_section("VIII")
         papers = {q["paper"] for q in seeds}
-        self.assertTrue({"VIII-1", "VIII-2", "VIII-2P"} <= papers)
+        self.assertTrue({"VIII-1", "VIII-2", "VIII-2P", "VIII-4P", "VIII-5"} <= papers)
         self.assertTrue(all(q["section"] == "VIII" for q in seeds))
         questions = ccform_llm.fallback_seed_set("VIII")
         self.assertEqual(len(questions), 10)
@@ -404,6 +431,8 @@ class TestArjunConceptCheckForm(unittest.TestCase):
                 "activity_1_graphing_linear_equations",
                 "activity_2_slope",
                 "activity_3_slope_practice",
+                "activity_4_slope_intercept",
+                "activity_5_standard_form",
             ],
         )
 

@@ -210,6 +210,22 @@ UNIT_8_ACTIVITIES = [
         "inline_diagrams": False,
         "diagrams": [],
     },
+    {
+        "number": 4,
+        "slug": "activity_4_slope_intercept",
+        "title": "VIII-4P Graph Slope-Intercept Form",
+        "file": "activity_4_slope_intercept.md",
+        "inline_diagrams": False,
+        "diagrams": [],
+    },
+    {
+        "number": 5,
+        "slug": "activity_5_standard_form",
+        "title": "VIII-5 Graphing in Standard Form",
+        "file": "activity_5_standard_form.md",
+        "inline_diagrams": False,
+        "diagrams": [],
+    },
 ]
 
 

@@ -6,11 +6,14 @@ the Concept IV + V Review WS, the Unit 6 packets VI-1 Representing Patterns,
 VI-2 Using Patterns, and VI-3 Solving Linear Equations with Models, Unit 7
 packets VII-1 Multi-Step Equations, VII-2 No / Infinite Solutions, VII-3 Clear
 Decimals/Fractions, VII-4 Word Problems, VII-5 Solve for y, and VII-R Algebra
-Review, and Unit 8 packets VIII-1 Graphing Linear Equations, VIII-2 Slope, and
-VIII-2P Slope Practice. CC6 (Oct 25) Unit IV is weighted: Arjun
+Review, and Unit 8 packets VIII-1 Graphing Linear Equations, VIII-2 Slope,
+VIII-2P Slope Practice, VIII-4P Graph Slope-Intercept Form, and VIII-5
+Graphing in Standard Form. CC6 (Oct 25) Unit IV is weighted: Arjun
 scored 2 after adding inside a power of a power and subtracting on (aᵐ)ˣ = aⁿ.
 CC8 (the OCHO) covers IV–VII. CC9 (11/6) is V Try 4, VI Try 3, VII Try 2.
 CC10 (11/19 Thursday) is VI Try 4 and VII Try 3; Unit 8 is not on that paper.
+CC11 (12/4) is VII Try 4 and VIII Try 1. CC12 (12/10) is VIII Try 2.
+Unit 8 has only two tries this semester; none are dropped.
 """
 
 from __future__ import annotations
@@ -121,11 +124,13 @@ SECTIONS: dict[str, dict] = {
         "id": "VIII",
         "roman": "VIII",
         "title": "Unit 8 — Slope and Linear Equations",
-        "short": "Graph lines, slope from graphs/points/tables, similar triangles",
+        "short": "Graph lines, slope, y = mx + b, intercepts in standard form",
         "note_files": [
             "activity_1_graphing_linear_equations.md",
             "activity_2_slope.md",
             "activity_3_slope_practice.md",
+            "activity_4_slope_intercept.md",
+            "activity_5_standard_form.md",
         ],
         "session_count": 10,
         "emoji": "📈",
@@ -2321,6 +2326,185 @@ FORM_SEED_QUESTIONS: list[dict] = [
         0,
         "(1/3)T + 22 + (1/9)T + 3 = T → 225 = 5T → T = 45. 49ers 15+22=37. Packers 5+3=8.",
     ),
+    # ── VIII-4P  Graph Slope-Intercept Form ──
+    _q(
+        "cc_viii4p_mb1", "VIII", "VIII-4P",
+        "slope_intercept",
+        "Identify the slope and y-intercept of y = 2x + 1.",
+        ["m = 2, b = 1", "m = 1, b = 2", "m = 2, b = 0", "m = −2, b = 1"],
+        0,
+        "y = mx + b. The coefficient of x is m = 2. The constant is b = 1, so the y-intercept is (0, 1).",
+    ),
+    _q(
+        "cc_viii4p_mb3", "VIII", "VIII-4P",
+        "slope_intercept",
+        "Identify the slope and y-intercept of y = −(2/3)x + 1.",
+        ["m = −2/3, b = 1", "m = 2/3, b = 1", "m = −2/3, b = −1", "m = 1, b = −2/3"],
+        0,
+        "Already slope-intercept: m = −2/3, b = 1. Plot (0, 1), then down 2 and right 3.",
+    ),
+    _q(
+        "cc_viii4p_steep", "VIII", "VIII-4P",
+        "compare_steepness",
+        "Which is steepest: y = 2x + 1, y = (1/3)x − 2, y = −(2/3)x + 1, or y = −(5/2)x − 1?",
+        ["y = −(5/2)x − 1", "y = 2x + 1", "y = −(2/3)x + 1", "y = (1/3)x − 2"],
+        0,
+        "|−5/2| = 2.5 is further from 0 than 2, 2/3, or 1/3, so that line is steepest.",
+    ),
+    _q(
+        "cc_viii4p_rearr", "VIII", "VIII-4P",
+        "slope_intercept",
+        "Identify the slope and y-intercept of y − 3.5 = −2x.",
+        ["m = −2, b = 3.5", "m = −2, b = −3.5", "m = 3.5, b = −2", "m = −2x, b = 3.5"],
+        0,
+        "Add 3.5: y = −2x + 3.5. So m = −2 and b = 3.5.",
+    ),
+    _q(
+        "cc_viii4p_std", "VIII", "VIII-4P",
+        "slope_intercept",
+        "Identify the slope and y-intercept of 3x − 8y = 56.",
+        ["m = 3/8, b = −7", "m = 3, b = 56", "m = −8, b = 56", "m = 3/8, b = 7"],
+        0,
+        "Subtract 3x: −8y = −3x + 56. Divide by −8: y = (3/8)x − 7. m = 3/8, b = −7.",
+    ),
+    _q(
+        "cc_viii4p_rent", "VIII", "VIII-4P",
+        "interpret_mb",
+        "Bobachary’s restaurant cost after x months is y = 9000x + 10000. Interpret the slope and the y-intercept.",
+        [
+            "Slope: $9000 rent per month. Y-intercept: $10,000 initial deposit",
+            "Slope: $10,000 deposit. Y-intercept: $9000 rent per month",
+            "Slope: 9000 months. Y-intercept: $10,000 per month",
+            "Both numbers are monthly rent",
+        ],
+        0,
+        "Slope is y per x: dollars per month of rent. When x = 0, y = 10000, the initial deposit.",
+    ),
+    _q(
+        "cc_viii4p_k", "VIII", "VIII-4P",
+        "missing_k",
+        "The line through (9, 4) and (21, k) has slope 4/3. What is k?",
+        ["20", "16", "12", "9"],
+        0,
+        "(k − 4) / (21 − 9) = 4/3 → (k − 4)/12 = 4/3 → k − 4 = 16 → k = 20.",
+    ),
+    _q(
+        "cc_viii4p_t11", "VIII", "VIII-4P",
+        "slope_from_table",
+        "A line’s table is x: −7, 14, 35 and y: 18, 6, −6. What is the slope?",
+        ["−4/7", "4/7", "−7/4", "−12"],
+        0,
+        "m = (−6 − 18) / (35 − (−7)) = −24/42 = −4/7.",
+    ),
+    _q(
+        "cc_viii4p_direct", "VIII", "VIII-4P",
+        "direct_variation",
+        "Fill in the table so it is directly proportional. x: 4, 8, b and y: 20, a, 100. What are a and b?",
+        ["a = 40, b = 20", "a = 40, b = 40", "a = 24, b = 80", "a = 20, b = 100"],
+        0,
+        "y/x is constant: 20/4 = 5. Then a = 5·8 = 40 and 100 = 5b → b = 20. So y = 5x.",
+    ),
+    _q(
+        "cc_viii4p_burrito", "VIII", "VIII-4P",
+        "direct_variation",
+        "Money spent y on x Bhurros is y = 8x. Is this direct variation, and what is the rate of change?",
+        [
+            "Yes — it is y = mx. Rate: $8 per burrito",
+            "No — it does not go through the origin",
+            "Yes, but the rate is $8 total",
+            "No — direct variation needs a y-intercept of 8",
+        ],
+        0,
+        "y = 8x matches y = mx (through the origin). The rate of change is $8 per burrito.",
+    ),
+    # ── VIII-5  Graphing in Standard Form ──
+    _q(
+        "cc_viii5_int1", "VIII", "VIII-5",
+        "intercepts",
+        "Find the x-intercept and y-intercept of 6x + 7y = 84.",
+        ["x-int 14, y-int 12", "x-int 12, y-int 14", "x-int 84, y-int 0", "x-int 7, y-int 6"],
+        0,
+        "y = 0 → 6x = 84 → x = 14. x = 0 → 7y = 84 → y = 12.",
+    ),
+    _q(
+        "cc_viii5_int2", "VIII", "VIII-5",
+        "intercepts",
+        "Find the x-intercept and y-intercept of 15x − 4y = 120.",
+        ["x-int 8, y-int −30", "x-int 8, y-int 30", "x-int −8, y-int −30", "x-int 15, y-int −4"],
+        0,
+        "y = 0 → 15x = 120 → x = 8. x = 0 → −4y = 120 → y = −30.",
+    ),
+    _q(
+        "cc_viii5_int3", "VIII", "VIII-5",
+        "intercepts",
+        "Find the x-intercept and y-intercept of y = 2x − 5.",
+        ["x-int 5/2, y-int −5", "x-int −5, y-int 5/2", "x-int 5, y-int −5", "x-int −5/2, y-int 2"],
+        0,
+        "Y-intercept is b = −5. X-intercept: 0 = 2x − 5 → x = 5/2.",
+    ),
+    _q(
+        "cc_viii5_int4", "VIII", "VIII-5",
+        "intercepts",
+        "Find the x-intercept of y = (1/4)x + 8.",
+        ["−32", "8", "32", "−8"],
+        0,
+        "Set y = 0: 0 = (1/4)x + 8. Multiply by 4: 0 = x + 32 → x = −32.",
+    ),
+    _q(
+        "cc_viii5_g5", "VIII", "VIII-5",
+        "intercepts",
+        "Graph 3x + 2y = 18 using intercepts. Which points should you plot?",
+        ["(6, 0) and (0, 9)", "(18, 0) and (0, 18)", "(3, 0) and (0, 2)", "(0, 6) and (9, 0)"],
+        0,
+        "y = 0 → 3x = 18 → (6, 0). x = 0 → 2y = 18 → (0, 9). Connect those intercepts.",
+    ),
+    _q(
+        "cc_viii5_board", "VIII", "VIII-5",
+        "slope_intercept",
+        "Write −2x + 3y = −6 in slope-intercept form.",
+        ["y = (2/3)x − 2", "y = −(2/3)x − 2", "y = (2/3)x + 2", "y = 2x − 2"],
+        0,
+        "Add 2x: 3y = 2x − 6. Divide by 3: y = (2/3)x − 2.",
+    ),
+    _q(
+        "cc_viii5_apples", "VIII", "VIII-5",
+        "interpret_intercepts",
+        "Apples cost $1.50/lb and bananas $0.60/lb with $6 to spend: 1.5x + 0.6y = 6. What do the intercepts mean?",
+        [
+            "x-int 4: 4 lb apples and 0 bananas. y-int 10: 10 lb bananas and 0 apples",
+            "x-int 10: 10 lb apples. y-int 4: 4 lb bananas",
+            "Both intercepts mean he spends $0",
+            "x-int 6: 6 lb of each fruit",
+        ],
+        0,
+        "1.5x = 6 → x = 4 (all apples). 0.6y = 6 → y = 10 (all bananas). Each plan spends the whole $6.",
+    ),
+    _q(
+        "cc_viii5_scuba", "VIII", "VIII-5",
+        "interpret_intercepts",
+        "A boat is $250/day and gear is $50/day. Bobuie spends $1000: 250x + 50y = 1000. What do the intercepts mean?",
+        [
+            "x-int 4: boat 4 days, gear 0. y-int 20: gear 20 days, boat 0",
+            "x-int 20: boat 20 days. y-int 4: gear 4 days",
+            "x-int 250: the boat costs $250. y-int 50: gear costs $50",
+            "The intercepts are not useful because she must rent both",
+        ],
+        0,
+        "250x = 1000 → x = 4. 50y = 1000 → y = 20. All boat or all gear to spend exactly $1000.",
+    ),
+    _q(
+        "cc_viii5_vet", "VIII", "VIII-5",
+        "context_intercept",
+        "A vet charges $70 plus $40 per hour: y = 40x + 70. The x-intercept is negative. Does that value make sense here?",
+        [
+            "No — a vet cannot visit for negative hours",
+            "Yes — it is the number of free hours",
+            "Yes — intercepts always make sense",
+            "No — the y-intercept should be 40",
+        ],
+        0,
+        "Set y = 0: 40x + 70 = 0 → x = −7/4. Negative hours are not a real visit, so the x-intercept does not make sense in context.",
+    ),
 ]
 
 
@@ -2338,7 +2522,8 @@ def get_section(section_id: str) -> dict | None:
     }:
         sid = "VII"
     if sid in {
-        "VIII-1", "VIII-2", "VIII-2P", "VIII1", "VIII2", "VIII2P", "U8",
+        "VIII-1", "VIII-2", "VIII-2P", "VIII-4", "VIII-4P", "VIII-5",
+        "VIII1", "VIII2", "VIII2P", "VIII4", "VIII4P", "VIII5", "U8",
     }:
         sid = "VIII"
     return SECTIONS.get(sid)
