@@ -322,8 +322,8 @@ class TestArjunConceptCheckForm(unittest.TestCase):
         self.assertTrue({"VI-1", "VI-2", "VI-3", "VII-R"} <= papers)
         self.assertTrue(all(q["section"] == "VI" for q in seeds))
         questions = ccform_llm.fallback_seed_set("VI")
-        self.assertEqual(len(questions), 10)
-        self.assertEqual(ccform.session_count_for_section("VI"), 10)
+        self.assertEqual(len(questions), 5)
+        self.assertEqual(ccform.session_count_for_section("VI"), 5)
         import arjun_course3_content as c3
         unit = c3.get_unit(6)
         slugs = [a["slug"] for a in unit["activities"]]
@@ -366,8 +366,8 @@ class TestArjunConceptCheckForm(unittest.TestCase):
         self.assertTrue(all(q["section"] == "VII" for q in seeds))
         self.assertEqual(ccform.get_section("VII-R")["id"], "VII")
         questions = ccform_llm.fallback_seed_set("VII")
-        self.assertEqual(len(questions), 10)
-        self.assertEqual(ccform.session_count_for_section("VII"), 10)
+        self.assertEqual(len(questions), 5)
+        self.assertEqual(ccform.session_count_for_section("VII"), 5)
         import arjun_course3_content as c3
         unit = c3.get_unit(7)
         slugs = [a["slug"] for a in unit["activities"]]
@@ -421,8 +421,8 @@ class TestArjunConceptCheckForm(unittest.TestCase):
         self.assertTrue({"VIII-1", "VIII-2", "VIII-2P", "VIII-4P", "VIII-5"} <= papers)
         self.assertTrue(all(q["section"] == "VIII" for q in seeds))
         questions = ccform_llm.fallback_seed_set("VIII")
-        self.assertEqual(len(questions), 10)
-        self.assertEqual(ccform.session_count_for_section("VIII"), 10)
+        self.assertEqual(len(questions), 5)
+        self.assertEqual(ccform.session_count_for_section("VIII"), 5)
         import arjun_course3_content as c3
         unit = c3.get_unit(8)
         slugs = [a["slug"] for a in unit["activities"]]

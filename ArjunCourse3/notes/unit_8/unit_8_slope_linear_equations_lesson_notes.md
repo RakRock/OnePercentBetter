@@ -10,4 +10,4 @@
 | **VIII-4P** | Graph slope-intercept | `y = mx + b`: plot `b`, then rise/run. Rearrange first if needed. Slope is **y per x**; `b` is the start when `x = 0`. Direct variation is `y = mx`. |
 | **VIII-5** | Graphing in standard form | `ax + by = c`. X-intercept: `y = 0`. Y-intercept: `x = 0`. Graph by intercepts or by solving for `y`. Intercepts in a money story are “all of one, none of the other.” |
 
-**11/19 CC 10 (Thursday):** VI Try 4 and VII Try 3 only — Unit 8 was not on that paper. **12/4 Friday CC 11:** VII Try 4 and VIII Try 1 (Unit 8 has only **2 tries** this semester; **none dropped**). **12/10 Thursday CC 12:** VIII Try 2. **12/15 or 12/16:** C3 semester exam. Concept Check Unit 8 is a mixed 10-question paper from these packets.
+**11/19 CC 10 (Thursday):** VI Try 4 and VII Try 3 only — Unit 8 was not on that paper. **12/4 Friday CC 11:** VII Try 4 and VIII Try 1 (Unit 8 has only **2 tries** this semester; **none dropped**). **12/10 Thursday CC 12:** VIII Try 2. **12/15 or 12/16:** C3 semester exam. Concept Check Unit 8 is a mixed 5-question paper from these packets.
