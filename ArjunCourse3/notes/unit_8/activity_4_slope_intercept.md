@@ -43,7 +43,7 @@ Class packet **C3 Big Ideas 4.4 / VIII-4P Graph Slope Intercept Form PRACTICE** 
 | 15 | Directly proportional table: `x` 4, 8, `b` and `y` 20, `a`, 100 | **`a = 40`**, **`b = 20`** (`y = 5x`) |
 | 16 | `y = 8x` at Bobneyland (Bhurros) | **Yes**, direct variation — it is `y = mx` |
 | 17 | Interpret the rate of change | **$8 per burrito** |
-| 18 | From the graph, `x` when `y = 4` | Class key **`x = 4`** |
+| 18 | From the graph, `x` when `y = 2` | Line through `(0, 1)` and `(5, 2)` → **`x = 5`** |
 
 ---
 

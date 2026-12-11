@@ -61,8 +61,8 @@ def _seed_block(seeds: list[dict]) -> str:
         "packets VII-1 Multi-Step Equations, VII-2 No / Infinite Solutions, VII-3 Clear "
         "Decimals/Fractions, VII-4 Word Problems, VII-5 Solve for y, and VII-R Algebra "
         "Review, or Unit 8 packets VIII-1 Graphing Linear Equations, VIII-2 Slope, "
-        "VIII-2P Slope Practice, VIII-4P Graph Slope-Intercept Form, and VIII-5 Graphing "
-        "in Standard Form.",
+        "VIII-2P Slope Practice, VIII-3 Graph Proportional Relationships, VIII-4P Graph "
+        "Slope-Intercept Form, and VIII-5 Graphing in Standard Form.",
         "Match these stem types. Do NOT copy the numbers, names, or stories.",
     ]
     for i, seed in enumerate(seeds, start=1):
@@ -106,6 +106,7 @@ RULES:
 - For Slope (VIII-2): m = (y₂ − y₁)/(x₂ − x₁). Further |m| from 0 is steeper (so −8 is steeper than 5). Horizontal → 0; vertical → undefined (do not divide by 0). Slope triangles on the same line are similar. Describe graphs in words.
 - For Slope Practice (VIII-2P): same slope skill from graphs, two points, or a table. Collinear if every pair has the same m. Missing k: set (k − y₁)/(x₂ − x₁) = m. Same x-coordinates → undefined with no extra work.
 - Every Unit 8 set MUST include at least one VIII-1 graph-or-test-a-point stem, one slope-from-points or slope-from-table stem, and one steepness-comparison or undefined/zero stem.
+- For Graph Proportional Relationships (VIII-3): direct variation is y = mx. Slope, rate of change, and constant of proportionality are the same m. Every direct-variation graph goes through (0, 0). A table is proportional only if y/x is the same for every pair. Wrong options = calling any straight line proportional, or using only one table pair. Do not ask the student to draw.
 - For Graph Slope-Intercept (VIII-4P): y = mx + b. Identify m and b (rearrange first if needed). Graph: plot (0, b), then rise/run. Interpret slope as y per x and b as the start when x = 0. Direct variation is y = mx. Do not ask the student to draw.
 - For Standard Form (VIII-5): ax + by = c. X-intercept: set y = 0. Y-intercept: set x = 0. Graph by intercepts or by solving for y. In a money story, intercepts mean all of one item and none of the other. Wrong options = swapping intercepts or treating a negative-hours intercept as a real visit.
 - Every Unit 8 set MUST also include at least one VIII-4P slope-and-y-intercept or interpret-m/b stem, and one VIII-5 intercepts (find or interpret) stem.

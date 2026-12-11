@@ -7,8 +7,8 @@ VI-2 Using Patterns, and VI-3 Solving Linear Equations with Models, Unit 7
 packets VII-1 Multi-Step Equations, VII-2 No / Infinite Solutions, VII-3 Clear
 Decimals/Fractions, VII-4 Word Problems, VII-5 Solve for y, and VII-R Algebra
 Review, and Unit 8 packets VIII-1 Graphing Linear Equations, VIII-2 Slope,
-VIII-2P Slope Practice, VIII-4P Graph Slope-Intercept Form, and VIII-5
-Graphing in Standard Form. CC6 (Oct 25) Unit IV is weighted: Arjun
+VIII-2P Slope Practice, VIII-3 Graph Proportional Relationships, VIII-4P
+Graph Slope-Intercept Form, and VIII-5 Graphing in Standard Form. CC6 (Oct 25) Unit IV is weighted: Arjun
 scored 2 after adding inside a power of a power and subtracting on (aᵐ)ˣ = aⁿ.
 CC8 (the OCHO) covers IV–VII. CC9 (11/6) is V Try 4, VI Try 3, VII Try 2.
 CC10 (11/19 Thursday) is VI Try 4 and VII Try 3; Unit 8 is not on that paper.
@@ -124,11 +124,12 @@ SECTIONS: dict[str, dict] = {
         "id": "VIII",
         "roman": "VIII",
         "title": "Unit 8 — Slope and Linear Equations",
-        "short": "Graph lines, slope, y = mx + b, intercepts in standard form",
+        "short": "Graph lines, slope, proportional, y = mx + b, intercepts",
         "note_files": [
             "activity_1_graphing_linear_equations.md",
             "activity_2_slope.md",
             "activity_3_slope_practice.md",
+            "activity_6_graph_proportional.md",
             "activity_4_slope_intercept.md",
             "activity_5_standard_form.md",
         ],
@@ -2249,6 +2250,22 @@ FORM_SEED_QUESTIONS: list[dict] = [
         "m = (15 − (−4)) / (−4 − 10) = 19/(−14) = −19/14.",
     ),
     _q(
+        "cc_viii2p_n3", "VIII", "VIII-2P",
+        "slope_from_points",
+        "Find the slope through (1, 8) and (10, 2).",
+        ["−2/3", "2/3", "−6/9", "−3/2"],
+        0,
+        "m = (2 − 8) / (10 − 1) = −6/9 = −2/3. Keep it simplified.",
+    ),
+    _q(
+        "cc_viii2p_n4", "VIII", "VIII-2P",
+        "slope_from_points",
+        "Find the slope through (3, 5) and (7, 11).",
+        ["3/2", "2/3", "6/4", "−3/2"],
+        0,
+        "m = (11 − 5) / (7 − 3) = 6/4 = 3/2.",
+    ),
+    _q(
         "cc_viii2p_steepest", "VIII", "VIII-2P",
         "compare_steepness",
         "Slopes of four lines: −2/3, 3/2, −14/5, and −19/14. Which is steepest, and which is least steep?",
@@ -2340,6 +2357,188 @@ FORM_SEED_QUESTIONS: list[dict] = [
         0,
         "(1/3)T + 22 + (1/9)T + 3 = T → 225 = 5T → T = 45. 49ers 15+22=37. Packers 5+3=8.",
     ),
+    _q(
+        "cc_viii2p_rev14", "VIII", "VIII-2P",
+        "solve_fractions",
+        "Solve. (1/3)(x − 4) + 2x = (3/4)x − 9(x + 1)",
+        ["x = −92/127", "x = 92/127", "x = −4", "x = 0"],
+        0,
+        "Multiply by 12: 4(x − 4) + 24x = 9x − 108(x + 1). 28x − 16 = −99x − 108. 127x = −92. x = −92/127. Distribute the −108 onto both terms.",
+    ),
+    # ── VIII-3  Graph Proportional Relationships ──
+    _q(
+        "cc_viii3_same_m", "VIII", "VIII-3",
+        "direct_variation",
+        "In y = mx, what is the relationship among slope, rate of change, and the constant of proportionality?",
+        [
+            "They are the same number m",
+            "Slope is m, but the constant of proportionality is 1/m",
+            "Rate of change is b, the y-intercept",
+            "They are equal only when the line is horizontal",
+        ],
+        0,
+        "Direct variation is y = mx. Slope, rate of change (y per x), and constant of proportionality are all m.",
+    ),
+    _q(
+        "cc_viii3_origin", "VIII", "VIII-3",
+        "direct_variation",
+        "What must be true of ALL directly proportional / direct-variation graphs?",
+        [
+            "The line passes through the origin (0, 0)",
+            "The line is always increasing",
+            "The slope must be a whole number",
+            "The y-intercept can be any number",
+        ],
+        0,
+        "y = mx gives y = 0 when x = 0, so every direct-variation graph goes through (0, 0).",
+    ),
+    _q(
+        "cc_viii3_table_no", "VIII", "VIII-3",
+        "direct_variation",
+        "Does this table show a directly proportional relationship? x: 1, 2, 3, 4 and y: 12, 18, 24, 30.",
+        [
+            "No — 12/1 = 12 but 18/2 = 9, so y/x is not constant",
+            "Yes — y goes up by 6 each time",
+            "Yes — it is a straight pattern of even numbers",
+            "No — x cannot start at 1",
+        ],
+        0,
+        "Check y/x for every pair. 12/1 ≠ 18/2, so there is no constant of proportionality.",
+    ),
+    _q(
+        "cc_viii3_table_yes", "VIII", "VIII-3",
+        "direct_variation",
+        "Does this table show direct variation? x: 1, 3, 7, 30 and y: 4, 12, 28, 120. If so, write the equation.",
+        ["Yes — y = 4x", "Yes — y = 4x + 0 is not allowed", "No — the x-values skip around", "Yes — y = x + 3"],
+        0,
+        "4/1 = 12/3 = 28/7 = 120/30 = 4. Constant y/x, so y = 4x.",
+    ),
+    _q(
+        "cc_viii3_phone", "VIII", "VIII-3",
+        "direct_variation",
+        "A phone plan costs y = 6x dollars for x gigabytes. Is this direct variation, and what is the rate of change?",
+        [
+            "Yes — it is y = mx. Rate: $6 per gigabyte",
+            "No — money cannot be proportional",
+            "Yes, but the rate is $6 total",
+            "No — direct variation needs a y-intercept of 6",
+        ],
+        0,
+        "y = 6x matches y = mx and goes through the origin. Slope is $6 per GB.",
+    ),
+    _q(
+        "cc_viii3_titan", "VIII", "VIII-3",
+        "direct_variation",
+        "Weight y on Titan is proportional to weight x on Earth. 105 lb on Earth weighs 15 lb on Titan. Which equation represents this?",
+        ["y = (1/7)x", "y = 7x", "y = 15x + 105", "y = (105/15)x"],
+        0,
+        "15 = k · 105 → k = 15/105 = 1/7. So y = (1/7)x.",
+    ),
+    _q(
+        "cc_viii3_titan_ice", "VIII", "VIII-3",
+        "direct_variation",
+        "Using y = (1/7)x for Titan vs Earth, a chunk of ice weighs 4 lb on Titan. How much does it weigh on Earth?",
+        ["28 lb", "4/7 lb", "7 lb", "60 lb"],
+        0,
+        "4 = (1/7)x → x = 28. Four pounds on Titan is 28 pounds on Earth.",
+    ),
+    _q(
+        "cc_viii3_yt1", "VIII", "VIII-3",
+        "direct_variation",
+        "The table is x: 3, 6, 9, 12 and y: 1, 2, 3, 4. Is this direct variation, and what is the equation?",
+        ["Yes — y = (1/3)x", "Yes — y = 3x", "No — y is smaller than x", "Yes — y = x − 2"],
+        0,
+        "1/3 = 2/6 = 3/9 = 4/12. Constant of proportionality 1/3, so y = (1/3)x.",
+    ),
+    _q(
+        "cc_viii3_yt2", "VIII", "VIII-3",
+        "direct_variation",
+        "The table is x: 2, 5, 8, 10 and y: 4, 8, 13, 23. Is this direct variation?",
+        [
+            "No — 4/2 = 2 but 8/5 is not 2, so there is no constant of proportionality",
+            "Yes — y keeps increasing",
+            "Yes — y = 2x",
+            "No — x skipped 3",
+        ],
+        0,
+        "4/2 = 2, but 8/5 = 1.6. The ratios do not match.",
+    ),
+    _q(
+        "cc_viii3_yt3", "VIII", "VIII-3",
+        "direct_variation",
+        "A straight line has slope 5 and y-intercept 5 (it crosses at (0, 5)). Is this direct variation?",
+        [
+            "No — it does not pass through (0, 0)",
+            "Yes — it is a straight line",
+            "Yes — slope 5 is a whole number",
+            "Yes — y = 5x + 5 is y = mx",
+        ],
+        0,
+        "Direct variation must be y = mx, through the origin. y = 5x + 5 misses (0, 0).",
+    ),
+    _q(
+        "cc_viii3_yt4", "VIII", "VIII-3",
+        "direct_variation",
+        "A line through the origin also passes through (1, 4) and (7, 28). Is this direct variation, and what is the equation?",
+        ["Yes — y = 4x", "Yes — y = (1/4)x", "No — 28 is too big", "Yes — y = 4x + 1"],
+        0,
+        "It goes through (0, 0) and m = 4/1 = 4, so y = 4x.",
+    ),
+    _q(
+        "cc_viii3_etsy", "VIII", "VIII-3",
+        "interpret_mb",
+        "Bobav spends y = 2x dollars on materials to make x items. Interpret the slope.",
+        [
+            "The slope is $2 per item",
+            "The slope is 2 items per dollar",
+            "The slope is a $2 starting fee",
+            "The slope is the total for 2 items",
+        ],
+        0,
+        "y = 2x is y per x: dollars per item. Each item costs $2 in materials.",
+    ),
+    _q(
+        "cc_viii3_mpg", "VIII", "VIII-3",
+        "compare_steepness",
+        "Bobik’s truck is y = 18x miles on x gallons. His car graph goes through (1, 25). Which vehicle gets better gas mileage?",
+        [
+            "The car — 25 miles per gallon vs the truck’s 18",
+            "The truck — 18 is the bigger equation",
+            "They are the same — both go through the origin",
+            "The car — 25 gallons per mile",
+        ],
+        0,
+        "Truck slope 18 mpg. Car slope 25/1 = 25 mpg. The car has the larger rate of change.",
+    ),
+    _q(
+        "cc_viii3_10gal", "VIII", "VIII-3",
+        "compare_steepness",
+        "Bobik’s car is y = 25x and his truck is y = 18x. How much farther can the car travel than the truck on 10 gallons?",
+        ["70 miles", "250 miles", "180 miles", "7 miles"],
+        0,
+        "Car: 25·10 = 250. Truck: 18·10 = 180. 250 − 180 = 70 miles farther.",
+    ),
+    _q(
+        "cc_viii3_ratio", "VIII", "VIII-3",
+        "direct_variation",
+        "The quantities x and y are directly proportional. What do you know about the ratio y/x for any point (x, y) on the line (x ≠ 0)?",
+        [
+            "y/x is always the same (it equals the slope m)",
+            "y/x gets bigger as you move right",
+            "y/x is always 1",
+            "y/x equals the y-intercept",
+        ],
+        0,
+        "Direct variation is y = mx, so y/x = m at every point except the origin.",
+    ),
+    _q(
+        "cc_viii3_rev_slope", "VIII", "VIII-3",
+        "slope_from_points",
+        "Find the slope of the line through (−4, 12) and (7, −3).",
+        ["−15/11", "15/11", "−11/15", "−3/4"],
+        0,
+        "m = (−3 − 12) / (7 − (−4)) = −15/11.",
+    ),
     # ── VIII-4P  Graph Slope-Intercept Form ──
     _q(
         "cc_viii4p_mb1", "VIII", "VIII-4P",
@@ -2348,6 +2547,14 @@ FORM_SEED_QUESTIONS: list[dict] = [
         ["m = 2, b = 1", "m = 1, b = 2", "m = 2, b = 0", "m = −2, b = 1"],
         0,
         "y = mx + b. The coefficient of x is m = 2. The constant is b = 1, so the y-intercept is (0, 1).",
+    ),
+    _q(
+        "cc_viii4p_mb2", "VIII", "VIII-4P",
+        "slope_intercept",
+        "Identify the slope and y-intercept of y = (1/3)x − 2.",
+        ["m = 1/3, b = −2", "m = 3, b = −2", "m = 1/3, b = 2", "m = −2, b = 1/3"],
+        0,
+        "Already slope-intercept: m = 1/3, b = −2. Plot (0, −2), then up 1 and right 3.",
     ),
     _q(
         "cc_viii4p_mb3", "VIII", "VIII-4P",
@@ -2431,6 +2638,48 @@ FORM_SEED_QUESTIONS: list[dict] = [
         0,
         "y = 8x matches y = mx (through the origin). The rate of change is $8 per burrito.",
     ),
+    _q(
+        "cc_viii4p_n10", "VIII", "VIII-4P",
+        "slope_from_points",
+        "Find the slope through (6, 13) and (14, 27).",
+        ["7/4", "4/7", "14/8", "2"],
+        0,
+        "m = (27 − 13) / (14 − 6) = 14/8 = 7/4.",
+    ),
+    _q(
+        "cc_viii4p_undef", "VIII", "VIII-4P",
+        "undefined_slope",
+        "Give an example of two points from a line that has undefined slope.",
+        [
+            "Same x, different y — for example (12, 4) and (12, 9)",
+            "Same y, different x — for example (4, 12) and (9, 12)",
+            "Any two points with slope 1",
+            "(0, 0) and (1, 1)",
+        ],
+        0,
+        "Undefined slope means a vertical line: the x-coordinates match and you would divide by 0.",
+    ),
+    _q(
+        "cc_viii4p_zero", "VIII", "VIII-4P",
+        "slope_from_points",
+        "Give an example of two points from a line that has zero slope.",
+        [
+            "Same y, different x — for example (4, 12) and (9, 12)",
+            "Same x, different y — for example (12, 4) and (12, 9)",
+            "Any two points through the origin",
+            "(0, 0) and (0, 5)",
+        ],
+        0,
+        "Zero slope means a horizontal line: the y-coordinates match, so rise = 0.",
+    ),
+    _q(
+        "cc_viii4p_read_y2", "VIII", "VIII-4P",
+        "read_graph",
+        "The VIII-4P review graph crosses the y-axis at (0, 1) and also passes through (5, 2). What is x when y = 2?",
+        ["5", "2", "1", "4"],
+        0,
+        "The point (5, 2) is on the line, so when y = 2, x = 5. Check: slope = (2 − 1)/(5 − 0) = 1/5, and (1/5)(5) + 1 = 2.",
+    ),
     # ── VIII-5  Graphing in Standard Form ──
     _q(
         "cc_viii5_int1", "VIII", "VIII-5",
@@ -2481,6 +2730,14 @@ FORM_SEED_QUESTIONS: list[dict] = [
         "Add 2x: 3y = 2x − 6. Divide by 3: y = (2/3)x − 2.",
     ),
     _q(
+        "cc_viii5_board_int", "VIII", "VIII-5",
+        "intercepts",
+        "Graph −2x + 3y = −6 using intercepts. Which points should you plot?",
+        ["(3, 0) and (0, −2)", "(−2, 0) and (0, 3)", "(0, 0) and (3, −2)", "(6, 0) and (0, 9)"],
+        0,
+        "y = 0 → −2x = −6 → x = 3, so (3, 0). x = 0 → 3y = −6 → y = −2, so (0, −2).",
+    ),
+    _q(
         "cc_viii5_apples", "VIII", "VIII-5",
         "interpret_intercepts",
         "Apples cost $1.50/lb and bananas $0.60/lb with $6 to spend: 1.5x + 0.6y = 6. What do the intercepts mean?",
@@ -2509,7 +2766,7 @@ FORM_SEED_QUESTIONS: list[dict] = [
     _q(
         "cc_viii5_vet", "VIII", "VIII-5",
         "context_intercept",
-        "A vet charges $70 plus $40 per hour: y = 40x + 70. The x-intercept is negative. Does that value make sense here?",
+        "A vet charges $80 plus $40 per hour: y = 40x + 80. The x-intercept is negative. Does that value make sense here?",
         [
             "No — a vet cannot visit for negative hours",
             "Yes — it is the number of free hours",
@@ -2517,7 +2774,7 @@ FORM_SEED_QUESTIONS: list[dict] = [
             "No — the y-intercept should be 40",
         ],
         0,
-        "Set y = 0: 40x + 70 = 0 → x = −7/4. Negative hours are not a real visit, so the x-intercept does not make sense in context.",
+        "Set y = 0: 40x + 80 = 0 → x = −2. Negative hours are not a real visit, so the x-intercept does not make sense in context.",
     ),
 ]
 
@@ -2536,8 +2793,8 @@ def get_section(section_id: str) -> dict | None:
     }:
         sid = "VII"
     if sid in {
-        "VIII-1", "VIII-2", "VIII-2P", "VIII-4", "VIII-4P", "VIII-5",
-        "VIII1", "VIII2", "VIII2P", "VIII4", "VIII4P", "VIII5", "U8",
+        "VIII-1", "VIII-2", "VIII-2P", "VIII-3", "VIII-4", "VIII-4P", "VIII-5",
+        "VIII1", "VIII2", "VIII2P", "VIII3", "VIII4", "VIII4P", "VIII5", "U8",
     }:
         sid = "VIII"
     return SECTIONS.get(sid)

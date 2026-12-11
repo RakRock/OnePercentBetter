@@ -48,10 +48,11 @@ WEEKLY_GUIDANCE: dict[int, str] = {
         "CC 8: The OCHO covers IV–VII. Use Concept Check Unit 7 for a fresh mixed paper."
     ),
     8: (
-        "**Class packets VIII-1, VIII-2, VIII-2P, VIII-4P, and VIII-5 / Unit 8:** Graph linear equations, slope, then y = mx + b and standard form. "
+        "**Class packets VIII-1, VIII-2, VIII-2P, VIII-3, VIII-4P, and VIII-5 / Unit 8:** Graph linear equations, slope, proportional relationships, then y = mx + b and standard form. "
         "VIII-1: a linear equation graphs as a line; solutions are points on the line. Table three x-values "
         "(include 0), plot, connect. y = c is horizontal; x = c is vertical. Plug in to test a point. "
         "VIII-2: m = (y₂ − y₁)/(x₂ − x₁). Further from 0 → steeper. Zero slope is horizontal; undefined is vertical. "
+        "VIII-3: direct variation is y = mx through (0, 0); slope = rate of change = constant of proportionality. "
         "VIII-4P: graph y = mx + b — plot b, then rise/run. Slope is y per x; b is the start at x = 0. "
         "VIII-5: ax + by = c. X-intercept when y = 0; y-intercept when x = 0. "
         "12/4 CC 11 is VII Try 4 and VIII Try 1 (only 2 Unit 8 tries this semester; none dropped). "

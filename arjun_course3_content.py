@@ -212,6 +212,14 @@ UNIT_8_ACTIVITIES = [
     },
     {
         "number": 4,
+        "slug": "activity_6_graph_proportional",
+        "title": "VIII-3 Graph Proportional Relationships",
+        "file": "activity_6_graph_proportional.md",
+        "inline_diagrams": False,
+        "diagrams": [],
+    },
+    {
+        "number": 5,
         "slug": "activity_4_slope_intercept",
         "title": "VIII-4P Graph Slope-Intercept Form",
         "file": "activity_4_slope_intercept.md",
@@ -219,7 +227,7 @@ UNIT_8_ACTIVITIES = [
         "diagrams": [],
     },
     {
-        "number": 5,
+        "number": 6,
         "slug": "activity_5_standard_form",
         "title": "VIII-5 Graphing in Standard Form",
         "file": "activity_5_standard_form.md",

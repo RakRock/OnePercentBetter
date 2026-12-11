@@ -254,6 +254,9 @@ class TestArjunConceptCheckForm(unittest.TestCase):
             "cc_viii2p_g1": "5/2",
             "cc_viii2p_n5": "−14/5",
             "cc_viii2p_n6": "−19/14",
+            "cc_viii2p_n3": "−2/3",
+            "cc_viii2p_n4": "3/2",
+            "cc_viii2p_rev14": "x = −92/127",
             "cc_viii2p_steepest": "Steepest −14/5; least steep −2/3",
             "cc_viii2p_t8": "−7/6",
             "cc_viii2p_t9": "2/5",
@@ -263,7 +266,24 @@ class TestArjunConceptCheckForm(unittest.TestCase):
             "cc_viii2p_oct": "6n + 2; 302",
             "cc_viii2p_belda": "120",
             "cc_viii2p_nfc": "T = 45; 49ers 37, Packers 8",
+            "cc_viii3_same_m": "They are the same number m",
+            "cc_viii3_origin": "The line passes through the origin (0, 0)",
+            "cc_viii3_table_no": "No — 12/1 = 12 but 18/2 = 9, so y/x is not constant",
+            "cc_viii3_table_yes": "Yes — y = 4x",
+            "cc_viii3_phone": "Yes — it is y = mx. Rate: $6 per gigabyte",
+            "cc_viii3_titan": "y = (1/7)x",
+            "cc_viii3_titan_ice": "28 lb",
+            "cc_viii3_yt1": "Yes — y = (1/3)x",
+            "cc_viii3_yt2": "No — 4/2 = 2 but 8/5 is not 2, so there is no constant of proportionality",
+            "cc_viii3_yt3": "No — it does not pass through (0, 0)",
+            "cc_viii3_yt4": "Yes — y = 4x",
+            "cc_viii3_etsy": "The slope is $2 per item",
+            "cc_viii3_mpg": "The car — 25 miles per gallon vs the truck’s 18",
+            "cc_viii3_10gal": "70 miles",
+            "cc_viii3_ratio": "y/x is always the same (it equals the slope m)",
+            "cc_viii3_rev_slope": "−15/11",
             "cc_viii4p_mb1": "m = 2, b = 1",
+            "cc_viii4p_mb2": "m = 1/3, b = −2",
             "cc_viii4p_mb3": "m = −2/3, b = 1",
             "cc_viii4p_steep": "y = −(5/2)x − 1",
             "cc_viii4p_rearr": "m = −2, b = 3.5",
@@ -273,12 +293,17 @@ class TestArjunConceptCheckForm(unittest.TestCase):
             "cc_viii4p_t11": "−4/7",
             "cc_viii4p_direct": "a = 40, b = 20",
             "cc_viii4p_burrito": "Yes — it is y = mx. Rate: $8 per burrito",
+            "cc_viii4p_n10": "7/4",
+            "cc_viii4p_undef": "Same x, different y — for example (12, 4) and (12, 9)",
+            "cc_viii4p_zero": "Same y, different x — for example (4, 12) and (9, 12)",
+            "cc_viii4p_read_y2": "5",
             "cc_viii5_int1": "x-int 14, y-int 12",
             "cc_viii5_int2": "x-int 8, y-int −30",
             "cc_viii5_int3": "x-int 5/2, y-int −5",
             "cc_viii5_int4": "−32",
             "cc_viii5_g5": "(6, 0) and (0, 9)",
             "cc_viii5_board": "y = (2/3)x − 2",
+            "cc_viii5_board_int": "(3, 0) and (0, −2)",
             "cc_viii5_apples": "x-int 4: 4 lb apples and 0 bananas. y-int 10: 10 lb bananas and 0 apples",
             "cc_viii5_scuba": "x-int 4: boat 4 days, gear 0. y-int 20: gear 20 days, boat 0",
             "cc_viii5_vet": "No — a vet cannot visit for negative hours",
@@ -390,6 +415,7 @@ class TestArjunConceptCheckForm(unittest.TestCase):
         self.assertEqual(ccform.get_section("VIII-1")["id"], "VIII")
         self.assertEqual(ccform.get_section("VIII-2")["id"], "VIII")
         self.assertEqual(ccform.get_section("VIII-2P")["id"], "VIII")
+        self.assertEqual(ccform.get_section("VIII-3")["id"], "VIII")
         self.assertEqual(ccform.get_section("VIII-4P")["id"], "VIII")
         self.assertEqual(ccform.get_section("VIII-5")["id"], "VIII")
         notes = ccform_llm._notes_for_section("VIII")
@@ -410,6 +436,8 @@ class TestArjunConceptCheckForm(unittest.TestCase):
         self.assertIn("302", notes)
         self.assertIn("120", notes)
         self.assertIn("T = 45", notes)
+        self.assertIn("(0, 0)", notes)
+        self.assertIn("1/7", notes)
         self.assertIn("y = mx + b", notes)
         self.assertIn("3.5", notes)
         self.assertIn("9000", notes)
@@ -418,7 +446,7 @@ class TestArjunConceptCheckForm(unittest.TestCase):
         self.assertIn("1.5x + 0.6y = 6", notes)
         seeds = ccform.seeds_for_section("VIII")
         papers = {q["paper"] for q in seeds}
-        self.assertTrue({"VIII-1", "VIII-2", "VIII-2P", "VIII-4P", "VIII-5"} <= papers)
+        self.assertTrue({"VIII-1", "VIII-2", "VIII-2P", "VIII-3", "VIII-4P", "VIII-5"} <= papers)
         self.assertTrue(all(q["section"] == "VIII" for q in seeds))
         questions = ccform_llm.fallback_seed_set("VIII")
         self.assertEqual(len(questions), 5)
@@ -432,6 +460,7 @@ class TestArjunConceptCheckForm(unittest.TestCase):
                 "activity_1_graphing_linear_equations",
                 "activity_2_slope",
                 "activity_3_slope_practice",
+                "activity_6_graph_proportional",
                 "activity_4_slope_intercept",
                 "activity_5_standard_form",
             ],

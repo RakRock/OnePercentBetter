@@ -377,6 +377,7 @@ class TestArjunCourse3WeekConfig(unittest.TestCase):
         guidance = c3w.weekly_guidance(8)
         self.assertIn("VIII-1", guidance)
         self.assertIn("VIII-2", guidance)
+        self.assertIn("VIII-3", guidance)
         self.assertIn("VIII-4P", guidance)
         self.assertIn("VIII-5", guidance)
         self.assertIn("slope", guidance.lower())

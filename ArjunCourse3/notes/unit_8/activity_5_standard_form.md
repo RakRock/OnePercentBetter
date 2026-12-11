@@ -44,7 +44,7 @@ Any other point on the graph is a mix of apple pounds and banana pounds that sti
 | 4 | `y = (1/4)x + 8` | x-int **−32**, y-int **8** |
 | 5 | Graph `3x + 2y = 18` | x-int **6** `(6, 0)`, y-int **9** `(0, 9)` |
 | 6 | Boat $250/day, gear $50/day, total $1000 | `250x + 50y = 1000`. x-int **4** (boat 4 days, gear 0). y-int **20** (gear 20 days, boat 0) |
-| 7 | Vet $70 + $40/hour | Printed: `y = 40x + 70`. X-intercept is **negative hours** → **does not make sense** (a vet cannot visit for negative hours). A worked copy used $80 (`y = 40x + 80`, x-int `−2`); same idea. |
+| 7 | Vet $80 + $40/hour | `y = 40x + 80`. X-intercept `40x + 80 = 0` → **`x = −2`**. Negative hours **do not make sense** (a vet cannot visit for negative hours). |
 
 **#4 work.** `0 = (1/4)x + 8` → multiply by 4: `0 = x + 32` → `x = −32`.
 
