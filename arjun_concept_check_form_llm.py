@@ -62,7 +62,8 @@ def _seed_block(seeds: list[dict]) -> str:
         "Decimals/Fractions, VII-4 Word Problems, VII-5 Solve for y, and VII-R Algebra "
         "Review, or Unit 8 packets VIII-1 Graphing Linear Equations, VIII-2 Slope, "
         "VIII-2P Slope Practice, VIII-3 Graph Proportional Relationships, VIII-4P Graph "
-        "Slope-Intercept Form, and VIII-5 Graphing in Standard Form.",
+        "Slope-Intercept Form, and VIII-5 Graphing in Standard Form, or the Semester 1 "
+        "Exam Review (the BFP) mixed Units 1–8.",
         "Match these stem types. Do NOT copy the numbers, names, or stories.",
     ]
     for i, seed in enumerate(seeds, start=1):
@@ -110,6 +111,7 @@ RULES:
 - For Graph Slope-Intercept (VIII-4P): y = mx + b. Identify m and b (rearrange first if needed). Graph: plot (0, b), then rise/run. Interpret slope as y per x and b as the start when x = 0. Direct variation is y = mx. Do not ask the student to draw.
 - For Standard Form (VIII-5): ax + by = c. X-intercept: set y = 0. Y-intercept: set x = 0. Graph by intercepts or by solving for y. In a money story, intercepts mean all of one item and none of the other. Wrong options = swapping intercepts or treating a negative-hours intercept as a real visit.
 - Every Unit 8 set MUST also include at least one VIII-4P slope-and-y-intercept or interpret-m/b stem, and one VIII-5 intercepts (find or interpret) stem.
+- For Semester Exam (IX, the BFP): a 10-question MIX of Units 1–8. Cover DIFFERENT packets. Do not write 10 questions from one unit. Every set MUST include: (1) one order-of-ops, repeating-decimal, or root-estimate stem; (2) one exponents (positive exponents only) or scientific-notation stem; (3) one rational/irrational, classify, or order-numbers stem; (4) one pattern/walkway, bags-and-cubes, or cube-volume stem; (5) one solve or classify (one/none/infinite) stem; (6) one word problem (square sides, two-rate total, or fencing); (7) one slope, missing-p, steepness, or table-rate stem; (8) one slope-intercept, intercepts, or interpret-m/b stem; (9) one direct-variation stem. The 10th question can be any other BFP type. Wrong options = the slips on the worked BFP (√ of fencing, 4.4 vs √20, leftover constants as x=0, calling y=mx+b proportional).
 - For Exponent Properties (IV): Arjun scored 2 on CC6 (Oct 25). Every IV set MUST include all three miss types:
   (1) a power-of-a-power product like (x^a)^b · x^c — multiply a·b first, then add c. Trap = add a+b (his x²¹ instead of x³²);
   (2) a solve (base^m)^x = base^n — set mx = n. Trap = subtract n−m (his x=8 instead of 5/3);

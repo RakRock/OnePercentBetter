@@ -237,6 +237,18 @@ UNIT_8_ACTIVITIES = [
 ]
 
 
+UNIT_9_ACTIVITIES = [
+    {
+        "number": 1,
+        "slug": "activity_1_semester_exam_bfp",
+        "title": "Semester 1 Exam Review — the BFP",
+        "file": "activity_1_semester_exam_bfp.md",
+        "inline_diagrams": False,
+        "diagrams": [],
+    },
+]
+
+
 UNIT_2_ACTIVITIES = [
     {
         "number": 9,
@@ -664,6 +676,13 @@ UNITS = [
         "Slope / rate of change / linear equations",
         activities=UNIT_8_ACTIVITIES,
         combined_notes_name="unit_8_slope_linear_equations_lesson_notes.md",
+    ),
+    _build_unit(
+        9,
+        "Semester Exam",
+        "Semester 1 mixed review (the BFP)",
+        activities=UNIT_9_ACTIVITIES,
+        combined_notes_name="unit_9_semester_exam_lesson_notes.md",
     ),
 ]
 

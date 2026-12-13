@@ -387,6 +387,15 @@ class TestArjunCourse3WeekConfig(unittest.TestCase):
         self.assertEqual(cfg["topics"], [])
         self.assertIn("Unit 8", cfg["week_label"])
 
+    def test_semester_exam_class_schedule(self):
+        guidance = c3w.weekly_guidance(9)
+        self.assertIn("BFP", guidance)
+        self.assertIn("Semester Exam", guidance)
+        self.assertEqual(c3p.get_categories(9), {})
+        cfg = c3w.default_week_config(9)
+        self.assertEqual(cfg["topics"], [])
+        self.assertIn("Semester Exam", cfg["week_label"])
+
 
 if __name__ == "__main__":
     unittest.main()

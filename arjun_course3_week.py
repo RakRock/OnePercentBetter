@@ -58,6 +58,12 @@ WEEKLY_GUIDANCE: dict[int, str] = {
         "12/4 CC 11 is VII Try 4 and VIII Try 1 (only 2 Unit 8 tries this semester; none dropped). "
         "Use Concept Check Unit 8 for a fresh mixed paper."
     ),
+    9: (
+        "**Semester 1 Exam Review: the BFP** — mixed Units 1–8. Order of operations, repeating decimals, "
+        "exponents with positive exponents only, scientific notation, rational vs irrational, "
+        "joined-octagon walkways, bags and cubes, multi-step / no / infinite, then slope, "
+        "y = mx + b, intercepts, and direct variation. Use Concept Check Semester Exam for a fresh 10-question mix."
+    ),
 }
 
 

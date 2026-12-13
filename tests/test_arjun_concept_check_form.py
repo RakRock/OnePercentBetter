@@ -11,7 +11,7 @@ import arjun_concept_check_form_llm as ccform_llm
 class TestArjunConceptCheckForm(unittest.TestCase):
     def test_sections_are_i_through_vi(self):
         ids = [s["id"] for s in ccform.list_sections()]
-        self.assertEqual(ids, ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"])
+        self.assertEqual(ids, ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"])
 
     def test_section_cards_are_numbered_1_through_7(self):
         titles = [ccform.section_card_title(s["id"]) for s in ccform.list_sections()]
@@ -26,15 +26,16 @@ class TestArjunConceptCheckForm(unittest.TestCase):
                 "6) Patterns and Modeling",
                 "7) Solving Linear Equations",
                 "8) Slope and Linear Equations",
+                "9) Semester Exam",
             ],
         )
         self.assertEqual(
             [ccform.paper_number(s["id"]) for s in ccform.list_sections()],
-            [1, 2, 3, 4, 5, 6, 7, 8],
+            [1, 2, 3, 4, 5, 6, 7, 8, 9],
         )
 
     def test_every_section_has_seeds(self):
-        for sid in ("I", "II", "III", "IV", "V", "VI", "VII", "VIII"):
+        for sid in ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"):
             seeds = ccform.seeds_for_section(sid)
             self.assertTrue(seeds, sid)
             self.assertEqual(len({q["id"] for q in seeds}), len(seeds), sid)
@@ -307,6 +308,39 @@ class TestArjunConceptCheckForm(unittest.TestCase):
             "cc_viii5_apples": "x-int 4: 4 lb apples and 0 bananas. y-int 10: 10 lb bananas and 0 apples",
             "cc_viii5_scuba": "x-int 4: boat 4 days, gear 0. y-int 20: gear 20 days, boat 0",
             "cc_viii5_vet": "No — a vet cannot visit for negative hours",
+            "cc_se_01": "−108",
+            "cc_se_02": "184/45",
+            "cc_se_03": "125x⁸y⁸",
+            "cc_se_04": "1/(2x²² y¹⁹)",
+            "cc_se_05": "Yes — 3 · 3²⁷ = 3²⁸",
+            "cc_se_08": "5 in × 5 in",
+            "cc_se_09": "No — he took √49. Side = 49/4 = 12.25 yd",
+            "cc_se_10": "4.3",
+            "cc_se_11a": "7.936 × 10¹⁰",
+            "cc_se_11b": "125",
+            "cc_se_12": "Real and Integer",
+            "cc_se_13": "0.88 and 22/25",
+            "cc_se_16": "D only",
+            "cc_se_17": "84",
+            "cc_se_21": "1/2¹⁵",
+            "cc_se_24": "25⁸, (5²)⁸, and 5¹⁶",
+            "cc_se_26": "1.6 × 10¹¹ ft²",
+            "cc_se_28": "x = −109/10",
+            "cc_se_29": "x = 0 (one solution)",
+            "cc_se_30": "x = 31/3",
+            "cc_se_31": "No solution",
+            "cc_se_32": "Infinite solutions",
+            "cc_se_33": "96",
+            "cc_se_34": "x = 5; area 1444",
+            "cc_se_36": "144",
+            "cc_se_39": "6n + 2; 608 cm",
+            "cc_se_42": "20",
+            "cc_se_43": "y = (1/6)x − 4",
+            "cc_se_44": "6/7",
+            "cc_se_50": "x-int −11/2, y-int 11",
+            "cc_se_53": "50 miles",
+            "cc_se_54": "6 hours",
+            "cc_se_57": "Only Cannon Pirate — it is y = mx through the origin",
         }
         for qid, expected in keyed.items():
             q = by_id[qid]
@@ -504,6 +538,33 @@ class TestArjunConceptCheckForm(unittest.TestCase):
         questions = ccform_llm.fallback_seed_set("V")
         self.assertEqual(len(questions), 5)
         self.assertTrue(all(q["section"] == "V" for q in questions))
+
+    def test_semester_exam_is_ten_mixed_questions(self):
+        info = ccform.get_section("IX")
+        self.assertEqual(info["unit_id"], 9)
+        self.assertEqual(info["title"], "Semester Exam")
+        self.assertEqual(ccform.get_section("SE")["id"], "IX")
+        self.assertEqual(ccform.get_section("BFP")["id"], "IX")
+        self.assertEqual(ccform.session_count_for_section("IX"), 10)
+        self.assertEqual(ccform.section_card_title("IX"), "9) Semester Exam")
+        seeds = ccform.seeds_for_section("IX")
+        self.assertGreaterEqual(len(seeds), 30)
+        self.assertTrue(all(q["section"] == "IX" for q in seeds))
+        papers = {q["paper"] for q in seeds}
+        self.assertIn("BFP", papers)
+        notes = ccform_llm._notes_for_section("IX")
+        self.assertIn("−108", notes)
+        self.assertIn("6n + 2", notes)
+        self.assertIn("144", notes)
+        self.assertIn("y = mx", notes)
+        questions = ccform_llm.fallback_seed_set("IX")
+        self.assertEqual(len(questions), 10)
+        self.assertTrue(all(q["section"] == "IX" for q in questions))
+        import arjun_course3_content as c3
+        unit = c3.get_unit(9)
+        self.assertEqual(unit["title"], "Semester Exam")
+        slugs = [a["slug"] for a in unit["activities"]]
+        self.assertEqual(slugs, ["activity_1_semester_exam_bfp"])
 
     def test_short_set_is_topped_up_to_session_count(self):
         seed = dict(ccform.seeds_for_section("V")[0])

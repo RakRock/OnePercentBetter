@@ -13,7 +13,8 @@ scored 2 after adding inside a power of a power and subtracting on (aᵐ)ˣ = a�
 CC8 (the OCHO) covers IV–VII. CC9 (11/6) is V Try 4, VI Try 3, VII Try 2.
 CC10 (11/19 Thursday) is VI Try 4 and VII Try 3; Unit 8 is not on that paper.
 CC11 (12/4) is VII Try 4 and VIII Try 1. CC12 (12/10) is VIII Try 2.
-Unit 8 has only two tries this semester; none are dropped.
+Unit 8 has only two tries this semester; none are dropped. Semester Exam
+is a 10-question mixed paper from the BFP review (Units 1–8).
 """
 
 from __future__ import annotations
@@ -137,6 +138,17 @@ SECTIONS: dict[str, dict] = {
         "emoji": "📈",
         "color": "#1d4ed8",
         "unit_id": 8,
+    },
+    "IX": {
+        "id": "IX",
+        "roman": "IX",
+        "title": "Semester Exam",
+        "short": "Mixed I–VIII from the BFP exam review",
+        "note_files": ["activity_1_semester_exam_bfp.md"],
+        "session_count": 10,
+        "emoji": "📝",
+        "color": "#be185d",
+        "unit_id": 9,
     },
 }
 
@@ -2776,11 +2788,503 @@ FORM_SEED_QUESTIONS: list[dict] = [
         0,
         "Set y = 0: 40x + 80 = 0 → x = −2. Negative hours are not a real visit, so the x-intercept does not make sense in context.",
     ),
+    # ── IX  Semester Exam (BFP review, Units 1–8) ──
+    _q(
+        "cc_se_01", "IX", "BFP",
+        "evaluate_mixed",
+        "Evaluate. 18 ÷ √81 − 5(2⁴) − 15 · 2",
+        ["−108", "−78", "2", "108"],
+        0,
+        "√81 = 9 and 2⁴ = 16. 18÷9 = 2, 5(16) = 80, 15·2 = 30. 2 − 80 − 30 = −108.",
+    ),
+    _q(
+        "cc_se_02", "IX", "BFP",
+        "repeating_to_fraction",
+        "Convert 4.08 with the 8 repeating (4.0888…) to a fraction.",
+        ["184/45", "408/100", "404/99", "41/10"],
+        0,
+        "x = 4.0888…. 10x = 40.888…. Subtract: 9x = 36.8 = 368/10. x = 368/90 = 184/45.",
+    ),
+    _q(
+        "cc_se_03", "IX", "BFP",
+        "exponent_quotient",
+        "Simplify. Write only positive exponents.\n(5x²)³ y⁹ / (x⁻² y)",
+        ["125x⁸y⁸", "125x⁶y⁸", "15x⁸y⁹", "125x⁴y⁸"],
+        0,
+        "(5x²)³ = 125x⁶. Then 125x⁶ y⁹ / (x⁻² y) = 125 x^{6−(−2)} y^{9−1} = 125x⁸y⁸.",
+    ),
+    _q(
+        "cc_se_04", "IX", "BFP",
+        "exponent_quotient",
+        "Simplify. Write only positive exponents.\n8x⁻² y⁻¹⁰ / (16 x²⁰ y⁹)",
+        ["1/(2x²² y¹⁹)", "1/(2x¹⁸ y¹⁹)", "2/(x²² y¹⁹)", "x²² y¹⁹ / 2"],
+        0,
+        "8/16 = 1/2. x^{-2−20} = x⁻²² and y^{-10−9} = y⁻¹⁹. So 1/(2x²² y¹⁹).",
+    ),
+    _q(
+        "cc_se_05", "IX", "BFP",
+        "power_of_power",
+        "Bobthew claims that if you triple 3²⁷, you will get 3²⁸. Is he correct?",
+        [
+            "Yes — 3 · 3²⁷ = 3²⁸",
+            "No — tripling gives 9²⁷",
+            "No — you add 3, so 3³⁰",
+            "Yes — 3²⁷ · 3²⁷ = 3²⁸",
+        ],
+        0,
+        "Triple means multiply by 3: 3¹ · 3²⁷ = 3²⁸. Same base, add the exponents.",
+    ),
+    _q(
+        "cc_se_07", "IX", "BFP",
+        "describe_sequence",
+        "A sequence of figures: 1st is 1×1 with a bottom row of 2; 2nd is 2×2 with a bottom row of 4; 3rd is 3×3 with a bottom row of 6. What is the 4th figure, and the pattern?",
+        [
+            "4×4 square plus a bottom row of 8; nth is an n×n square plus a row of 2n",
+            "4×4 square only",
+            "A row of 8 squares only",
+            "5×5 square plus a row of 10",
+        ],
+        0,
+        "Each figure is an n×n square with a doubled bottom row of 2n extra squares.",
+    ),
+    _q(
+        "cc_se_08", "IX", "BFP",
+        "cube_volume",
+        "A cube has volume 216 in³. You put a square sticker with a ½ inch border on each edge of a face. What are the sticker’s dimensions?",
+        ["5 in × 5 in", "6 in × 6 in", "5.5 in × 5.5 in", "216 in × 216 in"],
+        0,
+        "∛216 = 6, so each face is 6×6. Subtract ½ in on both sides: 6 − 1 = 5. The sticker is 5 in by 5 in.",
+    ),
+    _q(
+        "cc_se_09", "IX", "BFP",
+        "square_fence",
+        "Bobstopher has 49 yd of fencing for a square. He says each side will be 7 yd. Is he correct?",
+        [
+            "No — he took √49. Side = 49/4 = 12.25 yd",
+            "Yes — √49 = 7",
+            "No — the side is 49 yd",
+            "Yes — 49 ÷ 7 = 7",
+        ],
+        0,
+        "Fencing is the perimeter. Each side is 49/4 = 12.25 yd, not √49.",
+    ),
+    _q(
+        "cc_se_10", "IX", "BFP",
+        "cube_root_estimate",
+        "Estimate ∛81 to the nearest tenth.",
+        ["4.3", "4.0", "9.0", "5.0"],
+        0,
+        "4³ = 64 and 5³ = 125. 81 is 17/61 of the way from 64 to 125, about 4.3.",
+    ),
+    _q(
+        "cc_se_11a", "IX", "BFP",
+        "sci_subtract",
+        "Bobathan ate 6.4 × 10⁸ burritos Monday and 8 × 10¹⁰ Tuesday. How many more on Tuesday?",
+        ["7.936 × 10¹⁰", "1.6 × 10²", "8.64 × 10¹⁰", "1.6 × 10⁸"],
+        0,
+        "Rewrite 6.4 × 10⁸ as 0.064 × 10¹⁰. 8 − 0.064 = 7.936, so 7.936 × 10¹⁰.",
+    ),
+    _q(
+        "cc_se_11b", "IX", "BFP",
+        "sci_divide",
+        "Bobathan ate 6.4 × 10⁸ burritos Monday and 8 × 10¹⁰ Tuesday. How many times more on Tuesday?",
+        ["125", "7.936 × 10¹⁰", "1.25", "80"],
+        0,
+        "(8 × 10¹⁰) / (6.4 × 10⁸) = 1.25 × 10² = 125 times more.",
+    ),
+    _q(
+        "cc_se_12", "IX", "BFP",
+        "classify_number",
+        "Which classifications describe ∛(−125)?",
+        [
+            "Real and Integer",
+            "Real, Whole, and Integer",
+            "Natural and Integer",
+            "Irrational and Real",
+        ],
+        0,
+        "∛(−125) = −5. It is real and an integer. Negative numbers are not whole or natural. −5 is rational.",
+    ),
+    _q(
+        "cc_se_13", "IX", "BFP",
+        "percent_convert",
+        "Convert 88% to a decimal and a fraction in simplest form.",
+        ["0.88 and 22/25", "0.88 and 88/100", "8.8 and 22/25", "0.088 and 11/125"],
+        0,
+        "88% = 88/100 = 0.88. 88/100 ÷ 4 = 22/25.",
+    ),
+    _q(
+        "cc_se_14", "IX", "BFP",
+        "repeating_decimal",
+        "Write 1/11 as a decimal.",
+        ["0.090909… (9 repeating)", "0.1", "0.11", "0.09"],
+        0,
+        "11 into 1.00 is 0.090909…, so 0.0 with 9 repeating.",
+    ),
+    _q(
+        "cc_se_15", "IX", "BFP",
+        "irrational_which",
+        "Which of these are irrational? (A) 2.8675309…  (B) √144  (C) 2.585858…  (D) 0.777…  (E) ∛12",
+        ["A and E", "B and D", "E only", "A, C, and E"],
+        0,
+        "√144 = 12 and the repeating decimals are rational. 2.8675309… has no bar, and ∛12 is not a perfect cube, so A and E.",
+    ),
+    _q(
+        "cc_se_16", "IX", "BFP",
+        "compare_to_root",
+        "Which number is greater than √20? (A) 200%  (B) 4.4  (C) 21/5  (D) ∛125",
+        ["D only", "B and D", "A and D", "All of them"],
+        0,
+        "√20 ≈ 4.47. 200% = 2, 4.4 < 4.47, 21/5 = 4.2. ∛125 = 5, which is greater.",
+    ),
+    _q(
+        "cc_se_17", "IX", "BFP",
+        "mixed_division",
+        "Each side of a square garden is 18 ⅔ ft. Paving stones are 8/9 ft long. How many stones line the whole garden?",
+        ["84", "21", "56", "18"],
+        0,
+        "Stones per side: (56/3) ÷ (8/9) = 21. Four sides: 21 × 4 = 84.",
+    ),
+    _q(
+        "cc_se_18", "IX", "BFP",
+        "rational_or_not",
+        "Is √18 rational or irrational?",
+        [
+            "Irrational — 18 is not a perfect square",
+            "Rational — it is a square root",
+            "Rational — 18/1",
+            "Irrational — all square roots are irrational",
+        ],
+        0,
+        "√18 = 3√2, and 18 is not a perfect square, so it is irrational.",
+    ),
+    _q(
+        "cc_se_19", "IX", "BFP",
+        "order_numbers",
+        "Order from least to greatest: 5.12,  √26,  11/2,  5.555… (5 repeating)",
+        [
+            "√26, 5.12, 11/2, 5.555…",
+            "5.12, √26, 11/2, 5.555…",
+            "11/2, 5.12, √26, 5.555…",
+            "√26, 11/2, 5.12, 5.555…",
+        ],
+        0,
+        "√26 ≈ 5.1, 5.12, 11/2 = 5.5, 5.555… is 5.5 with 5 repeating. Least to greatest: √26, 5.12, 11/2, 5.555….",
+    ),
+    _q(
+        "cc_se_20", "IX", "BFP",
+        "estimate_root",
+        "√32 is between which two whole numbers, and about what tenth?",
+        ["Between 5 and 6, about 5.7", "Between 4 and 5, about 4.5", "Between 16 and 17", "Exactly 6"],
+        0,
+        "√25 = 5 and √36 = 6. 32 is closer to 36, so √32 ≈ 5.7.",
+    ),
+    _q(
+        "cc_se_21", "IX", "BFP",
+        "negative_exponents",
+        "Evaluate 2⁻⁸ · 2⁻⁷. Write only positive exponents.",
+        ["1/2¹⁵", "2⁻¹⁵", "1/2⁵⁶", "4⁻¹⁵"],
+        0,
+        "Same base: add exponents. 2^{-8 + -7} = 2⁻¹⁵ = 1/2¹⁵.",
+    ),
+    _q(
+        "cc_se_22", "IX", "BFP",
+        "area_exponents",
+        "A rectangle has sides 5x⁴ and 8x⁸. Write an expression for the area.",
+        ["40x¹²", "13x¹²", "40x³²", "13x⁴"],
+        0,
+        "Area is product: 5·8 x^{4+8} = 40x¹².",
+    ),
+    _q(
+        "cc_se_23", "IX", "BFP",
+        "power_of_power",
+        "Simplify (x⁴)⁸ and x³⁶ / x⁶.",
+        ["x³² and x³⁰", "x¹² and x⁶", "x³² and x⁶", "x⁴ and x³⁰"],
+        0,
+        "(x⁴)⁸ = x³². x³⁶ / x⁶ = x³⁰.",
+    ),
+    _q(
+        "cc_se_24", "IX", "BFP",
+        "equivalent_powers",
+        "Which expressions are equivalent to (5⁸)²?",
+        [
+            "25⁸, (5²)⁸, and 5¹⁶",
+            "5¹⁰ and 5¹⁶",
+            "5⁶⁴ only",
+            "25⁸ only",
+        ],
+        0,
+        "(5⁸)² = 5¹⁶. 25⁸ = (5²)⁸ = 5¹⁶, and (5²)⁸ = 5¹⁶. 5¹⁰ and 5⁶⁴ are not equal.",
+    ),
+    _q(
+        "cc_se_25", "IX", "BFP",
+        "negative_exponents",
+        "Bob won a race by 5⁻³ seconds. Write an equivalent time without a negative exponent.",
+        ["1/125 sec", "1/15 sec", "125 sec", "−125 sec"],
+        0,
+        "5⁻³ = 1/5³ = 1/125 seconds.",
+    ),
+    _q(
+        "cc_se_26", "IX", "BFP",
+        "sci_multiply",
+        "A mural is 3.2 × 10⁸ ft by 5 × 10² ft. What is the area in scientific notation?",
+        ["1.6 × 10¹¹ ft²", "16 × 10¹⁰ ft²", "8.2 × 10¹⁰ ft²", "1.6 × 10¹⁰ ft²"],
+        0,
+        "(3.2 × 5) × 10^{8+2} = 16 × 10¹⁰ = 1.6 × 10¹¹ ft².",
+    ),
+    _q(
+        "cc_se_27", "IX", "BFP",
+        "perimeter_solve",
+        "A rectangle is (2x + 2) m by (3x + 8) m. The perimeter is 100 m. What is x?",
+        ["8", "10", "20", "4"],
+        0,
+        "2(2x+2) + 2(3x+8) = 100 → 4x+4 + 6x+16 = 100 → 10x = 80 → x = 8.",
+    ),
+    _q(
+        "cc_se_28", "IX", "BFP",
+        "solve_multi",
+        "Solve. 11 − 10(x + 5) = 70",
+        ["x = −109/10", "x = −5.9", "x = 4", "x = −39/10"],
+        0,
+        "11 − 10x − 50 = 70 → −39 − 10x = 70 → −10x = 109 → x = −109/10.",
+    ),
+    _q(
+        "cc_se_29", "IX", "BFP",
+        "classify_solutions",
+        "Solve. 10x + 12 = 12 − 10x",
+        ["x = 0 (one solution)", "Infinite solutions", "No solution", "x = 12"],
+        0,
+        "Add 10x: 20x + 12 = 12. Subtract 12: 20x = 0. x = 0, one solution.",
+    ),
+    _q(
+        "cc_se_30", "IX", "BFP",
+        "clear_fractions",
+        "Solve. (5/4)x − 1/12 = x + 5/2",
+        ["x = 31/3", "x = 31", "x = 3/31", "x = 11/3"],
+        0,
+        "Multiply by 12: 15x − 1 = 12x + 30. 3x = 31. x = 31/3.",
+    ),
+    _q(
+        "cc_se_31", "IX", "BFP",
+        "classify_solutions",
+        "Solve. 3x − 5(10 + x) = −2x + 12",
+        ["No solution", "Infinite solutions", "x = 0", "x = 31"],
+        0,
+        "3x − 50 − 5x = −2x + 12 → −2x − 50 = −2x + 12 → −50 = 12, false. No solution.",
+    ),
+    _q(
+        "cc_se_32", "IX", "BFP",
+        "classify_solutions",
+        "Solve. 5(x + 9) − 4x + 8 = x + 53",
+        ["Infinite solutions", "No solution", "x = 0", "x = 53"],
+        0,
+        "5x + 45 − 4x + 8 = x + 53 → x + 53 = x + 53, true. Infinite solutions.",
+    ),
+    _q(
+        "cc_se_33", "IX", "BFP",
+        "square_perimeter",
+        "One side of a square is 12 more than 1/8 of the perimeter. Another side is 18 more than 1/16 of the perimeter. What is the perimeter?",
+        ["96", "144", "48", "192"],
+        0,
+        "Sides equal: (1/8)P + 12 = (1/16)P + 18. Multiply by 16: 2P + 192 = P + 288. P = 96.",
+    ),
+    _q(
+        "cc_se_34", "IX", "BFP",
+        "square_sides",
+        "A square has sides 7x + 3 and 13 + 5x. What is x, and what is the area (units are Bobs)?",
+        ["x = 5; area 1444", "x = 5; area 38", "x = 8; area 1444", "x = 2; area 169"],
+        0,
+        "7x + 3 = 13 + 5x → 2x = 10 → x = 5. Side = 38. Area = 38² = 1444 square Bobs.",
+    ),
+    _q(
+        "cc_se_36", "IX", "BFP",
+        "two_parts_total",
+        "Bobriella ate the same number of watermelons in May and June. May: 9 more than 3/4 of the total. June: 63 more than 3/8 of the total. What is the total?",
+        ["144", "96", "72", "216"],
+        0,
+        "(3/4)T + 9 = (3/8)T + 63. Multiply by 8: 6T + 72 = 3T + 504. 3T = 432. T = 144.",
+    ),
+    _q(
+        "cc_se_39", "IX", "BFP",
+        "octagon_walkway",
+        "Regular octagons of side 1 cm are joined in a row (Fig 1 one octagon, Fig 2 two, …). Expression for the nth perimeter, then the 101st perimeter.",
+        ["6n + 2; 608 cm", "8n; 808 cm", "6n; 606 cm", "8 + 6n; 614 cm"],
+        0,
+        "Fig 1 = 8, then +6 each time (hide 2 sides). 8 + 6(n−1) = 6n + 2. 6(101) + 2 = 608 cm.",
+    ),
+    _q(
+        "cc_se_41", "IX", "BFP",
+        "bags_cubes",
+        "On a balance scale, 3x + 1 = x + 7. What is x, and what is one inverse-operation step?",
+        [
+            "x = 3 — remove 1 bag and 1 cube from each pan",
+            "x = 8 — add the 1 and 7",
+            "x = 4 — divide by 3 first",
+            "x = 6 — the cubes on the right are the answer",
+        ],
+        0,
+        "Subtract x and 1 from both sides: 2x = 6 → x = 3. Same as removing 1 bag and 1 cube from each pan.",
+    ),
+    _q(
+        "cc_se_42", "IX", "BFP",
+        "missing_p",
+        "A line with slope −7/4 goes through (8, −4) and (p, −25). What is p?",
+        ["20", "12", "16", "−20"],
+        0,
+        "(−25 − (−4)) / (p − 8) = −7/4 → −21/(p−8) = −7/4 → p − 8 = 12 → p = 20.",
+    ),
+    _q(
+        "cc_se_43", "IX", "BFP",
+        "slope_intercept",
+        "A graphed line crosses the y-axis at (0, −4) and also goes through (24, 0). Write y = mx + b.",
+        ["y = (1/6)x − 4", "y = 6x − 4", "y = (1/6)x + 4", "y = −4x + 1/6"],
+        0,
+        "b = −4. m = (0 − (−4)) / (24 − 0) = 4/24 = 1/6. So y = (1/6)x − 4.",
+    ),
+    _q(
+        "cc_se_44", "IX", "BFP",
+        "slope_from_table",
+        "Find the rate of change for the table x: −14, 7, 35 and y: −4, 14, 38.",
+        ["6/7", "7/6", "24/28", "2"],
+        0,
+        "Use (7, 14) and (35, 38): m = (38 − 14) / (35 − 7) = 24/28 = 6/7.",
+    ),
+    _q(
+        "cc_se_45", "IX", "BFP",
+        "compare_steepness",
+        "Which equation has an increasing slope that is steeper than y = −8x?",
+        ["y = 10x + 3", "y = −9x", "y = 8x − 1", "y = (1/2)x"],
+        0,
+        "Increasing means positive m. Steeper than |−8| = 8 means |m| > 8. y = 10x + 3 has m = 10.",
+    ),
+    _q(
+        "cc_se_46", "IX", "BFP",
+        "collinear_ratio",
+        "On a slope triangle, B to C has Δy = 8 and Δx = 20. Point D is on line BC. What is Δy/Δx from B to D?",
+        ["2/5", "5/2", "8/20 is different from B to D", "20/8"],
+        0,
+        "Points on the same line have the same slope. 8/20 = 2/5 from B to D as well.",
+    ),
+    _q(
+        "cc_se_47", "IX", "BFP",
+        "table_points",
+        "Graph y = −(1/3)x + 7 using a table. Which ordered pairs belong on the table?",
+        [
+            "(−3, 8), (0, 7), (3, 6)",
+            "(−3, 6), (0, 7), (3, 8)",
+            "(0, −1/3), (7, 0)",
+            "(1, 7), (2, 6), (3, 5)",
+        ],
+        0,
+        "x = −3 → y = 1 + 7 = 8. x = 0 → y = 7. x = 3 → y = −1 + 7 = 6.",
+    ),
+    _q(
+        "cc_se_50", "IX", "BFP",
+        "intercepts",
+        "Find the x-intercept and y-intercept of y = 2x + 11.",
+        ["x-int −11/2, y-int 11", "x-int 11, y-int −11/2", "x-int 2, y-int 11", "x-int −11, y-int 2"],
+        0,
+        "Y-intercept is b = 11. Set y = 0: 0 = 2x + 11 → x = −11/2.",
+    ),
+    _q(
+        "cc_se_51", "IX", "BFP",
+        "interpret_rate",
+        "A truck-rental graph goes through (0, 40) and (50, 80), with x = miles and y = cost in dollars. What is the rate of change, and what does it mean?",
+        [
+            "$4 per 5 miles (or $0.80 per mile) — cost per mile after the fee",
+            "$40 per mile",
+            "$80 for 50 miles is the fee",
+            "Slope 50/80 dollars per mile",
+        ],
+        0,
+        "m = (80 − 40)/(50 − 0) = 40/50 = 4/5. That is $4 per 5 miles, or $0.80 per mile.",
+    ),
+    _q(
+        "cc_se_52", "IX", "BFP",
+        "interpret_mb",
+        "The same truck-rental graph crosses the y-axis at (0, 40). What does the y-intercept mean?",
+        [
+            "$40 initial hiring fee when you have driven 0 miles",
+            "$40 per mile",
+            "You can drive 40 miles free",
+            "The truck costs $40 total",
+        ],
+        0,
+        "When x = 0 miles, y = 40 dollars — the starting fee before any miles.",
+    ),
+    _q(
+        "cc_se_53", "IX", "BFP",
+        "read_graph",
+        "On the truck-rental graph through (0, 40) and (50, 80), how many miles can you travel for $80?",
+        ["50 miles", "80 miles", "40 miles", "100 miles"],
+        0,
+        "The point (50, 80) is on the line. Check: 0.80(50) + 40 = 80.",
+    ),
+    _q(
+        "cc_se_54", "IX", "BFP",
+        "hours_rate",
+        "You drive 70 miles in 1 hour (210 miles in 3 hours). At this rate, how many hours to go 420 miles?",
+        ["6 hours", "4 hours", "70 hours", "3 hours"],
+        0,
+        "70 miles per hour: 420/70 = 6 hours. Or the table 1→70, 6→420.",
+    ),
+    _q(
+        "cc_se_55", "IX", "BFP",
+        "direct_variation",
+        "You drive 70 miles in 1 hour and 210 miles in 3 hours. Is this directly proportional? Write an equation.",
+        [
+            "Yes — 70/1 = 210/3. y = 70x (x hours, y miles)",
+            "No — it does not go through the origin",
+            "Yes — y = 70x + 1",
+            "No — hours and miles are different units",
+        ],
+        0,
+        "The ratio miles/hours stays 70. That is y = 70x, through the origin.",
+    ),
+    _q(
+        "cc_se_57", "IX", "BFP",
+        "direct_variation",
+        "Laser Ninja league cost is y = 2x + 10. Cannon Pirate is y = 4x. Which is directly proportional?",
+        [
+            "Only Cannon Pirate — it is y = mx through the origin",
+            "Both — both are lines",
+            "Only Laser Ninja — it has a y-intercept",
+            "Neither",
+        ],
+        0,
+        "Direct variation is y = mx. Cannon Pirate is y = 4x. Laser Ninja’s +10 means it misses (0, 0).",
+    ),
+    _q(
+        "cc_se_58", "IX", "BFP",
+        "interpret_rate",
+        "Laser Ninja cost y = 2x + 10 and Cannon Pirate y = 4x, with y in millions of dollars and x in years. Interpret both rates of change.",
+        [
+            "Laser $2 million per year; Cannon $4 million per year",
+            "Laser $10 million per year; Cannon $4 million per year",
+            "Both cost $2 million per year",
+            "Laser $2 per year; Cannon $4 total",
+        ],
+        0,
+        "Slope is y per x: millions of dollars per year in the league.",
+    ),
+    _q(
+        "cc_se_59", "IX", "BFP",
+        "interpret_mb",
+        "Laser Ninja league cost is y = 2x + 10 (millions of dollars after x years). What does the y-intercept mean?",
+        [
+            "$10 million to join at year 0",
+            "$10 million per year",
+            "The league lasts 10 years",
+            "You get $10 million back",
+        ],
+        0,
+        "When x = 0, y = 10. That is the start-up / join cost before any years in the league.",
+    ),
 ]
 
 
 def list_sections() -> list[dict]:
-    return [dict(SECTIONS[key]) for key in ("I", "II", "III", "IV", "V", "VI", "VII", "VIII")]
+    return [dict(SECTIONS[key]) for key in ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")]
 
 
 def get_section(section_id: str) -> dict | None:
@@ -2797,14 +3301,19 @@ def get_section(section_id: str) -> dict | None:
         "VIII1", "VIII2", "VIII2P", "VIII3", "VIII4", "VIII4P", "VIII5", "U8",
     }:
         sid = "VIII"
+    if sid in {
+        "IX", "SE", "SEM", "EXAM", "BFP", "SEMESTER", "U9", "9",
+        "SEMESTER EXAM", "SEMESTER-EXAM",
+    }:
+        sid = "IX"
     return SECTIONS.get(sid)
 
 
 def paper_number(section_id: str) -> int:
-    """1–8 Friday-paper order (I–VIII)."""
+    """1–9 Friday-paper order (I–VIII, then Semester Exam)."""
     info = get_section(section_id)
     sid = info["id"] if info else str(section_id).strip().upper()
-    order = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII")
+    order = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")
     try:
         return order.index(sid) + 1
     except ValueError:
@@ -2812,7 +3321,7 @@ def paper_number(section_id: str) -> int:
 
 
 def section_card_title(section_id: str) -> str:
-    """Home-card label: '1) Numerical Relationships' … '8) Slope and Linear Equations'."""
+    """Home-card label: '1) Numerical Relationships' … '9) Semester Exam'."""
     info = get_section(section_id)
     if not info:
         return str(section_id)
