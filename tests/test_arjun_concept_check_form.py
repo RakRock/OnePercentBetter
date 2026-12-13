@@ -640,6 +640,35 @@ class TestArjunConceptCheckForm(unittest.TestCase):
         self.assertIn("Units to concentrate on", html)
         self.assertIn("7) Solving Linear Equations", html)
 
+    def test_extra_practice_seeds_clone_existing_stems(self):
+        extras = [q for q in ccform.FORM_SEED_QUESTIONS if q["paper"] == "extra"]
+        self.assertGreaterEqual(len(extras), 60)
+        by_section: dict[str, int] = {}
+        for q in extras:
+            by_section[q["section"]] = by_section.get(q["section"], 0) + 1
+            self.assertNotIn("Recheck", q["explanation"], q["id"])
+            self.assertNotIn("Wait —", q["explanation"], q["id"])
+        for sid in ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"):
+            self.assertGreaterEqual(by_section.get(sid, 0), 6, sid)
+        original_stems = {
+            (q["section"], q["stem"])
+            for q in ccform.FORM_SEED_QUESTIONS
+            if q["paper"] != "extra"
+        }
+        for q in extras:
+            self.assertIn((q["section"], q["stem"]), original_stems, q["id"])
+        by_id = {q["id"]: q for q in extras}
+        self.assertEqual(by_id["cc_i_ex_4"]["options"][0], "15")
+        self.assertEqual(by_id["cc_ii_ex_2"]["options"][0], "8 ft")
+        self.assertEqual(by_id["cc_iii_ex_5"]["options"][0], "5/9")
+        self.assertEqual(by_id["cc_iv_ex_7"]["options"][0], "7⁵¹")
+        self.assertEqual(by_id["cc_v_ex_4"]["options"][0], "9 × 10¹²")
+        self.assertEqual(by_id["cc_vii_ex_5"]["options"][0], "No solution")
+        self.assertEqual(by_id["cc_se_ex_4"]["options"][0], "No solution")
+        sampled = ccform_llm._seeds_for_prompt(ccform.seeds_for_section("VII"), limit=28)
+        self.assertLessEqual(len(sampled), 28)
+        self.assertGreaterEqual(len({q["stem"] for q in sampled}), 8)
+
     def test_practice_screen_formats_scientific_notation(self):
         from arjun_concept_check_form_ui import _math_button, _math_html
 

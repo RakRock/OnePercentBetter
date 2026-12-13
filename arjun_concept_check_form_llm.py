@@ -6,6 +6,7 @@ import json
 import random
 import re
 import time
+from collections import defaultdict
 
 from openai import APIConnectionError, APITimeoutError, OpenAIError
 
@@ -51,6 +52,32 @@ def _notes_for_section(section_id: str) -> str:
             parts.append(f"# {title}\n{text}")
     joined = "\n\n".join(parts)
     return joined[:_NOTES_CHAR_LIMIT]
+
+
+def _seeds_for_prompt(seeds: list[dict], *, limit: int = 28) -> list[dict]:
+    """Keep the Grok prompt short: one example per stem, then fill from paper seeds first."""
+    if len(seeds) <= limit:
+        return list(seeds)
+    by_stem: dict[str, list[dict]] = defaultdict(list)
+    for seed in seeds:
+        by_stem[str(seed.get("stem") or "mixed")].append(seed)
+    picked: list[dict] = []
+    leftover: list[dict] = []
+    for items in by_stem.values():
+        original = [q for q in items if q.get("paper") != "extra"]
+        extras = [q for q in items if q.get("paper") == "extra"]
+        pool = original or extras
+        random.shuffle(pool)
+        picked.append(pool[0])
+        leftover.extend(pool[1:])
+        leftover.extend(extras if original else [])
+    random.shuffle(leftover)
+    for seed in leftover:
+        if len(picked) >= limit:
+            break
+        picked.append(seed)
+    random.shuffle(picked)
+    return picked[:limit]
 
 
 def _seed_block(seeds: list[dict]) -> str:
@@ -196,7 +223,7 @@ def generate_section_set(xai_api_key: str, section_id: str, *, count: int | None
     user_msg = (
         f"Generate exactly {n} different Concept Check questions for "
         f"{section['roman']}) {section['title']}.\n\n"
-        f"{_seed_block(seeds)}\n\n"
+        f"{_seed_block(_seeds_for_prompt(seeds))}\n\n"
         f"LESSON NOTES (use the methods taught here):\n{notes}\n\n"
         f"Session seed: {random.randint(1000, 9999)} — new numbers this time.\n"
         "Return ONLY the JSON array."
