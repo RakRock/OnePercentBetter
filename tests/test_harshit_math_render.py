@@ -55,6 +55,24 @@ class TestCoeffRatioDisplay(unittest.TestCase):
         self.assertIn("intersecting", html)
         self.assertNotIn("<sup", html)
 
+    def test_square_root_uses_paper_bar(self) -> None:
+        html = hmr.format_math_display("Evaluate. 12 ÷ √16 − 3(3²) − 10 · 3")
+        self.assertIn("border-top", html)
+        self.assertIn("16", html)
+        self.assertIn("Evaluate", html)
+        self.assertNotIn("Evaluate. 12", html)
+
+    def test_latex_sqrt_keeps_radical(self) -> None:
+        html = hmr.format_math_display(r"12 \div \sqrt{16}")
+        self.assertIn("border-top", html)
+        self.assertIn("16", html)
+
+    def test_cube_root_uses_paper_bar(self) -> None:
+        html = hmr.format_math_display("∛81")
+        self.assertIn("border-top", html)
+        self.assertIn("81", html)
+        self.assertIn(">3</sup>", html)
+
 
 if __name__ == "__main__":
     unittest.main()

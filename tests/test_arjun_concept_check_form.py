@@ -592,6 +592,11 @@ class TestArjunConceptCheckForm(unittest.TestCase):
         self.assertNotIn("^{-4}", html)
         self.assertEqual(_math_button("7.8 × 10^{-4}"), "7.8 × 10⁻⁴")
 
+        root_html = _math_html("Evaluate. 12 ÷ √16 − 3(3²) − 10 · 3")
+        self.assertIn("border-top", root_html)
+        self.assertIn("16", root_html)
+        self.assertIn("Evaluate", root_html)
+
 
 if __name__ == "__main__":
     unittest.main()

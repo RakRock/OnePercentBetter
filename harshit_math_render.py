@@ -138,6 +138,29 @@ def _strip_latex_command(s: str, command: str) -> str:
     return s
 
 
+def _latex_sqrts_to_unicode(s: str) -> str:
+    """Keep \\sqrt{16} as √16 (do not drop the radical). \\sqrt[3]{81} → ∛81."""
+    while True:
+        m = re.search(r"\\sqrt\[(\d+)\]\{", s)
+        if not m:
+            break
+        inner = _read_braced_content(s, m.end() - 1)
+        if not inner:
+            break
+        inner_text, end = inner
+        n = m.group(1)
+        mark = "∛" if n == "3" else ("∜" if n == "4" else f"√[{n}]")
+        s = s[: m.start()] + mark + inner_text + s[end:]
+    while r"\sqrt{" in s:
+        idx = s.index(r"\sqrt{")
+        inner = _read_braced_content(s, idx + 5)
+        if not inner:
+            break
+        inner_text, end = inner
+        s = s[:idx] + "√" + inner_text + s[end:]
+    return s
+
+
 def _strip_latex_fracs(s: str) -> str:
     while r"\frac{" in s:
         idx = s.index(r"\frac{")
@@ -203,6 +226,7 @@ def sanitize_grok_math_text(text: str) -> str:
     s = normalize_math_text(text)
     s = re.sub(r"\\displaystyle\s*", "", s)
     s = re.sub(r"\\times", "×", s)
+    s = re.sub(r"\\div", "÷", s)
     s = _strip_latex_command(s, "text")
     s = _strip_latex_fracs(s)
     s = re.sub(
@@ -210,7 +234,7 @@ def sanitize_grok_math_text(text: str) -> str:
         r"(\1)^(\2)",
         s,
     )
-    s = _strip_latex_command(s, "sqrt")
+    s = _latex_sqrts_to_unicode(s)
     s = re.sub(r"\\sqrt(\d+)", r"√\1", s)
     s = _strip_latex_fracs(s)
     s = re.sub(r"\^\{\s*\}", "^", s)
@@ -335,6 +359,11 @@ def _split_verb_prompt(text: str) -> tuple[str | None, str]:
         prefix = f"{verb}:"
         if normalized.lower().startswith(prefix.lower()):
             return verb, normalized[len(prefix) :].strip()
+        dotted = f"{verb}."
+        if normalized.lower().startswith(dotted.lower()):
+            rest = normalized[len(dotted) :].strip()
+            if rest:
+                return verb, rest
         if normalized.lower().startswith(verb.lower()) and verb.endswith("."):
             rest = normalized[len(verb) :].strip()
             return verb, rest
@@ -363,9 +392,55 @@ def _is_prose_question(text: str) -> bool:
     return "?" in s and bool(_PROSE_QUESTION_RE.match(s))
 
 
+_RADICAL_RE = re.compile(r"(∜|∛|√)\s*\(?(-?\d+)\)?")
+
+
+def _html_radical(mark: str, radicand: str) -> str:
+    """Paper-style radical: √ with a bar over the number (the vinculum)."""
+    index = ""
+    if mark == "∛":
+        index = (
+            '<sup style="font-size:0.58em;line-height:1;margin-right:-0.12em;'
+            'vertical-align:super;font-weight:700;">3</sup>'
+        )
+    elif mark == "∜":
+        index = (
+            '<sup style="font-size:0.58em;line-height:1;margin-right:-0.12em;'
+            'vertical-align:super;font-weight:700;">4</sup>'
+        )
+    return (
+        '<span style="display:inline-flex;align-items:flex-start;white-space:nowrap;'
+        'vertical-align:-0.12em;margin:0 0.12em;">'
+        f"{index}"
+        '<span style="font-size:1.28em;line-height:0.82;padding-top:0.14em;font-weight:500;">√</span>'
+        '<span style="border-top:2.5px solid currentColor;padding:0.02em 0.28em 0.04em 0.1em;'
+        f'line-height:1.2;margin-left:0.02em;">{html.escape(radicand)}</span></span>'
+    )
+
+
+def _format_radicals_html(s: str) -> str:
+    """Turn √16 / ∛81 into a radical with a bar over the radicand, as on the worksheet."""
+    return _RADICAL_RE.sub(lambda m: _html_radical(m.group(1), m.group(2)), s)
+
+
+def _format_expression_html(text: str) -> str:
+    s = _format_radicals_html(_format_powers_html(_prepare_for_display(text)))
+    return s.replace(" - ", " − ")
+
+
 def format_math_display(text: str) -> str:
     """Shared HTML formatter — exponents, implicit powers, roots (safe for Streamlit + email)."""
-    return _format_powers_html(_prepare_for_display(text))
+    raw = str(text or "")
+    verb, body = _split_verb_prompt(raw)
+    body_is_math = bool(body) and has_math_markup(body) and not _is_wordy_math_question(body)
+    if verb and body and body != raw.strip() and body_is_math:
+        return (
+            f'<span style="display:block;font-size:0.92em;color:#4b5563;font-weight:600;'
+            f'margin-bottom:0.6rem;">{html.escape(verb.rstrip("."))}</span>'
+            f'<span style="display:block;font-size:1.28em;letter-spacing:0.08em;'
+            f'line-height:1.85;font-weight:600;">{_format_expression_html(body)}</span>'
+        )
+    return _format_expression_html(raw)
 
 
 def format_math_plain(text: str) -> str:

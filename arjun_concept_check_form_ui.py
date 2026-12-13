@@ -199,7 +199,7 @@ def render_practice():
             f"""
         <div class="gk-question-box">
             <span class="gk-topic-badge" style="background:{color}20;color:{color};">{badge}</span>
-            <div class="gk-question-text" style="margin-top:0.8rem;font-size:1.25rem;">{q_html}</div>
+            <div class="gk-question-text" style="margin-top:0.8rem;font-size:1.35rem;line-height:1.8;">{q_html}</div>
         </div>
         """,
             unsafe_allow_html=True,
