@@ -78,6 +78,39 @@ def _failed_from_report(report: dict, questions: list[dict] | None, answers: lis
     return []
 
 
+def _join_names(items: list[dict]) -> str:
+    names = [str(i.get("name") or i.get("key") or "").strip() for i in items]
+    names = [n for n in names if n]
+    if not names:
+        return ""
+    if len(names) == 1:
+        return names[0]
+    if len(names) == 2:
+        return f"{names[0]} and {names[1]}"
+    return ", ".join(names[:-1]) + ", and " + names[-1]
+
+
+def _units_to_concentrate(report: dict) -> list[dict]:
+    rows = []
+    for item in report.get("units_to_review") or []:
+        missed = item.get("missed")
+        if missed is None:
+            missed = int(item.get("total") or 0) - int(item.get("correct") or 0)
+        missed = int(missed or 0)
+        if missed <= 0:
+            continue
+        total = int(item.get("total") or missed)
+        rows.append(
+            {
+                "key": item.get("key", ""),
+                "name": str(item.get("name") or item.get("key") or "").strip(),
+                "missed": missed,
+                "total": total,
+            }
+        )
+    return rows
+
+
 def _marked_score_line(report: dict) -> str:
     if report.get("marks_max"):
         return (
@@ -240,9 +273,18 @@ def format_practice_report_email(
     tot = report.get("total", 0)
     first_name = student_name.split()[0] if student_name.strip() else "Student"
     overall_status = report.get("overall_status", "Developing")
+    units_focus = _units_to_concentrate(report)
+    unit_focus_phrase = _join_names(units_focus)
     narrative = report.get("summary_narrative") or (
         f"{first_name} completed {report['total']} questions and scored {score_line}."
     )
+    if unit_focus_phrase and "mistakes were on" not in narrative.lower() and "concentrate on" not in narrative.lower():
+        focus = (
+            f"Mistakes were on {unit_focus_phrase}. Concentrate on that unit next."
+            if len(units_focus) == 1
+            else f"Mistakes were on {unit_focus_phrase}. Concentrate on those units next."
+        )
+        narrative = f"{narrative.rstrip('. ')}. {focus}"
 
     subject = (
         f"{student_name} — {program_name} {unit_title} "
@@ -273,6 +315,17 @@ def format_practice_report_email(
         f"Status: {overall_status}",
         "",
     ]
+
+    if units_focus:
+        plain_parts.append("UNITS TO CONCENTRATE ON")
+        plain_parts.append("-----------------------")
+        for unit in units_focus:
+            plain_parts.append(f"  • {unit['name']} — missed {unit['missed']} of {unit['total']}")
+        if len(units_focus) == 1:
+            plain_parts.append(f"  Next: work {units_focus[0]['name']} until those misses drop.")
+        else:
+            plain_parts.append(f"  Next: work {unit_focus_phrase} until those misses drop.")
+        plain_parts.append("")
 
     if skills_mastered:
         plain_parts.append("SKILLS MASTERED")
@@ -463,6 +516,21 @@ def format_practice_report_email(
       </div>
       """
 
+    units_html = ""
+    if units_focus:
+        unit_rows = "".join(
+            f"<li><strong>{html_lib.escape(unit['name'])}</strong>"
+            f" — missed {unit['missed']} of {unit['total']}</li>"
+            for unit in units_focus
+        )
+        units_html = f"""
+      <div style="background:#fff7ed;border-left:4px solid #ea580c;padding:0.85rem 1rem;
+           margin:1rem 0;border-radius:8px;">
+        <h3 style="color:#c2410c;margin:0 0 0.4rem 0;">Units to concentrate on</h3>
+        <ul style="margin:0.2rem 0 0 1.1rem;color:#9a3412;">{unit_rows}</ul>
+      </div>
+        """
+
     html_body = f"""
     <div style="font-family:sans-serif;max-width:560px;color:#1f2937;">
       <h2 style="color:#6366f1;margin:0 0 0.5rem 0;">{html_lib.escape(report_heading)}</h2>
@@ -475,6 +543,7 @@ def format_practice_report_email(
         <tr><td style="padding:4px 12px 4px 0;color:#6b7280;">Time</td><td>{minutes}m {seconds}s</td></tr>
         <tr><td style="padding:4px 12px 4px 0;color:#6b7280;">Status</td><td><strong>{html_lib.escape(overall_status)}</strong></td></tr>
       </table>
+      {units_html}
       <h3 style="color:#10b981;margin:1rem 0 0.3rem 0;">✅ Skills mastered</h3>
       {_html_list(skills_mastered or strengths, "#047857")}
       <h3 style="color:#f59e0b;margin:1rem 0 0.3rem 0;">📚 Skills needing practice</h3>

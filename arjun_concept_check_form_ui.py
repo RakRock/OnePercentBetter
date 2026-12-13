@@ -299,6 +299,10 @@ def render_practice():
     """,
         unsafe_allow_html=True,
     )
+    units_focus = report.get("units_to_review") or []
+    if units_focus:
+        listed = " and ".join(u["name"] for u in units_focus) if len(units_focus) <= 2 else ", ".join(u["name"] for u in units_focus[:-1]) + ", and " + units_focus[-1]["name"]
+        st.markdown(f"**Concentrate on:** {listed}")
 
     if session_id and st.session_state.get("acc_email_sent_for") != session_id:
         st.session_state.acc_email_sent_for = session_id

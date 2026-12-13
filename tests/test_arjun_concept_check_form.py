@@ -582,6 +582,63 @@ class TestArjunConceptCheckForm(unittest.TestCase):
         self.assertEqual(report["correct_count"], 2)
         self.assertEqual(report["total"], 3)
         self.assertEqual(report["score_pct"], 66)
+        self.assertEqual(report["units_to_review"][0]["name"], "5) Scientific Notation")
+        self.assertIn("5) Scientific Notation", report["tip"])
+
+    def test_email_names_units_of_semester_exam_mistakes(self):
+        seeds = ccform.seeds_for_section("IX")
+        by_stem = {}
+        for q in seeds:
+            by_stem.setdefault(q["stem"], q)
+        solve = by_stem["classify_solutions"]
+        sci = by_stem["sci_multiply"]
+        seq = by_stem["describe_sequence"]
+        questions = [solve, sci, seq]
+        answers = [
+            {
+                "correct": False,
+                "picked": solve["options"][1],
+                "correct_val": solve["options"][solve["answer"]],
+            },
+            {
+                "correct": False,
+                "picked": sci["options"][1],
+                "correct_val": sci["options"][sci["answer"]],
+            },
+            {
+                "correct": True,
+                "picked": seq["options"][seq["answer"]],
+                "correct_val": seq["options"][seq["answer"]],
+            },
+        ]
+        report = ccform.build_session_report(questions, answers)
+        names = [u["name"] for u in report["units_to_review"]]
+        self.assertEqual(ccform.unit_key_for_question(solve), "VII")
+        self.assertEqual(ccform.unit_key_for_question(sci), "V")
+        self.assertEqual(ccform.unit_key_for_question(seq), "I")
+        self.assertIn("7) Solving Linear Equations", names)
+        self.assertIn("5) Scientific Notation", names)
+        self.assertNotIn("1) Numerical Relationships", names)
+        self.assertIn("7) Solving Linear Equations", report["failed_questions"][0]["topic"])
+        self.assertIn("Concentrate on", report["tip"])
+
+        from practice_email.format import format_practice_report_email
+
+        _, plain, html = format_practice_report_email(
+            student_name="Arjun",
+            unit_title="9) Semester Exam",
+            unit_subtitle="Friday Concept Check",
+            report=report,
+            time_spent_seconds=120,
+            program_name="Concept Check",
+            report_heading="Arjun Concept Check Report",
+        )
+        self.assertIn("UNITS TO CONCENTRATE ON", plain)
+        self.assertIn("7) Solving Linear Equations", plain)
+        self.assertIn("5) Scientific Notation", plain)
+        self.assertIn("Mistakes were on", plain)
+        self.assertIn("Units to concentrate on", html)
+        self.assertIn("7) Solving Linear Equations", html)
 
     def test_practice_screen_formats_scientific_notation(self):
         from arjun_concept_check_form_ui import _math_button, _math_html

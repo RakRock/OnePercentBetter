@@ -3345,16 +3345,103 @@ def session_count_for_section(section_id: str) -> int:
     return int(info["session_count"]) if info else 5
 
 
+# IX-only stems (Semester Exam) that never appear on papers I–VIII.
+_IX_ONLY_STEM_UNITS: dict[str, str] = {
+    "area_exponents": "IV",
+    "bags_cubes": "VI",
+    "classify_number": "III",
+    "classify_solutions": "VII",
+    "collinear_ratio": "VIII",
+    "compare_to_root": "III",
+    "cube_root_estimate": "III",
+    "cube_volume": "II",
+    "equivalent_powers": "IV",
+    "exponent_quotient": "IV",
+    "hours_rate": "VIII",
+    "interpret_rate": "VIII",
+    "irrational_which": "III",
+    "missing_p": "VIII",
+    "mixed_division": "I",
+    "negative_exponents": "IV",
+    "order_numbers": "III",
+    "percent_convert": "III",
+    "perimeter_solve": "VII",
+    "power_of_power": "IV",
+    "rational_or_not": "III",
+    "repeating_decimal": "III",
+    "sci_divide": "V",
+    "sci_multiply": "V",
+    "sci_subtract": "V",
+    "solve_multi": "VII",
+    "square_fence": "II",
+    "square_perimeter": "VII",
+    "square_sides": "VII",
+    "two_parts_total": "VII",
+}
+
+
+def unit_focus_label(unit_key: str) -> str:
+    """'7) Solving Linear Equations' — matches the Concept Check home cards."""
+    info = get_section(unit_key)
+    if not info or info["id"] == "IX":
+        return str(unit_key)
+    return section_card_title(info["id"])
+
+
+def _stem_home_unit() -> dict[str, str]:
+    home: dict[str, str] = {}
+    for q in FORM_SEED_QUESTIONS:
+        sec = str(q.get("section") or "")
+        if sec in {"I", "II", "III", "IV", "V", "VI", "VII", "VIII"}:
+            home.setdefault(str(q.get("stem") or ""), sec)
+    for stem, unit in _IX_ONLY_STEM_UNITS.items():
+        home.setdefault(stem, unit)
+    return home
+
+
+def unit_key_for_question(question: dict) -> str:
+    """Home unit (I–VIII) for a Concept Check item, including mixed Semester Exam stems."""
+    sid = str(question.get("section") or "")
+    info = get_section(sid)
+    if info and info["id"] in {"I", "II", "III", "IV", "V", "VI", "VII", "VIII"}:
+        return info["id"]
+    stem = str(question.get("stem") or "")
+    return _stem_home_unit().get(stem, "")
+
+
 def build_session_report(questions: list[dict], answers: list[dict]) -> dict:
-    """Score + per-stem breakdown for the Concept Check results email."""
+    """Score + per-stem and per-unit breakdown for the Concept Check results email."""
     buckets: dict[str, dict[str, int]] = {}
-    for q, ans in zip(questions, answers):
+    unit_buckets: dict[str, dict[str, int]] = {}
+    failed_questions: list[dict] = []
+    for idx, (q, ans) in enumerate(zip(questions, answers), start=1):
         name = str(q.get("category_label") or q.get("stem") or "Concept Check")
         name = name.replace("_", " ").title() if "_" in name else name
         stats = buckets.setdefault(name, {"correct": 0, "total": 0})
         stats["total"] += 1
-        if ans.get("correct"):
+        unit_key = unit_key_for_question(q)
+        unit_name = unit_focus_label(unit_key) if unit_key else ""
+        if unit_key:
+            u_stats = unit_buckets.setdefault(unit_key, {"correct": 0, "total": 0, "name": unit_name})
+            u_stats["total"] += 1
+        hit = bool(ans.get("correct"))
+        if hit:
             stats["correct"] += 1
+            if unit_key:
+                unit_buckets[unit_key]["correct"] += 1
+        else:
+            topic = f"{unit_name} · {name}" if unit_name else name
+            failed_questions.append(
+                {
+                    "number": idx,
+                    "topic": topic,
+                    "unit": unit_name,
+                    "question": str(q.get("question", "")).strip(),
+                    "picked": str(ans.get("picked", "?")),
+                    "correct": str(ans.get("correct_val") or (q["options"][q["answer"]] if q.get("options") else "?")),
+                    "explanation": str(q.get("explanation", "")).strip(),
+                }
+            )
     strengths: list[dict] = []
     needs_revision: list[dict] = []
     for name, stats in buckets.items():
@@ -3372,20 +3459,45 @@ def build_session_report(questions: list[dict], answers: list[dict]) -> dict:
             needs_revision.append({**row, "tip": f"Review {name}."})
     strengths.sort(key=lambda e: (-e["pct"], e["name"]))
     needs_revision.sort(key=lambda e: (e["pct"], e["name"]))
+    units_to_review: list[dict] = []
+    for key, stats in unit_buckets.items():
+        missed = stats["total"] - stats["correct"]
+        if missed <= 0:
+            continue
+        pct = int(100 * stats["correct"] / stats["total"]) if stats["total"] else 0
+        units_to_review.append(
+            {
+                "key": key,
+                "name": stats["name"],
+                "missed": missed,
+                "correct": stats["correct"],
+                "total": stats["total"],
+                "pct": pct,
+            }
+        )
+    units_to_review.sort(key=lambda e: (-e["missed"], e["name"]))
     correct_count = sum(1 for a in answers if a.get("correct"))
     total = len(answers)
     score_pct = int(100 * correct_count / total) if total else 0
-    if needs_revision:
-        tip = f"{needs_revision[0]['name']}: {needs_revision[0]['tip']}"
+    unit_names = [u["name"] for u in units_to_review]
+    if unit_names:
+        listed = " and ".join(unit_names) if len(unit_names) <= 2 else ", ".join(unit_names[:-1]) + ", and " + unit_names[-1]
+        tip = f"Concentrate on {listed}."
+        rec_summary = f"Open Concept Check for {listed} and work those papers next."
     elif score_pct == 100:
         tip = "Perfect Concept Check — try a fresh paper to stay sharp."
+        rec_summary = "No unit gaps this session. A fresh paper will keep it sharp."
     else:
         tip = "Solid session. Start a fresh paper for more practice."
+        rec_summary = tip
     return {
         "correct_count": correct_count,
         "total": total,
         "score_pct": score_pct,
         "strengths": strengths,
         "needs_revision": needs_revision,
+        "units_to_review": units_to_review,
+        "failed_questions": failed_questions,
+        "recommendations": {"summary": rec_summary},
         "tip": tip,
     }
